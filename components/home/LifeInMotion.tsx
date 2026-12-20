@@ -3,37 +3,38 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { JOURNAL, TOPICS, type ProtoTopic } from '@/lib/homePrototype';
+import { SHOWCASE, TOPICS, type ProtoTopic } from '@/lib/homePrototype';
 
 const ESPRESSO = '#302B29';
 const TAUPE = '#796B63';
 
-// Section 2. The video journal, with topic discovery built in as a quiet
-// row of text tabs rather than a separate section. Prototype tiles link to
-// the shared video library until real records exist.
+// Section 2, directly below the hero. One vertical showcase that is both the
+// travel journal and the creative portfolio: travel topics for travellers, a
+// capability line for clients. Prototype tiles link to the shared video
+// library until real records exist.
 export default function LifeInMotion() {
   const [topic, setTopic] = useState<ProtoTopic | 'All'>('All');
-  const shown = topic === 'All' ? JOURNAL : JOURNAL.filter((v) => v.topics.includes(topic));
+  const shown = topic === 'All' ? SHOWCASE : SHOWCASE.filter((v) => v.topics.includes(topic));
 
   return (
-    <section id="life-in-motion" className="scroll-mt-24 px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: '#F6F1EB' }}>
+    <section id="life-in-motion" className="scroll-mt-24 px-5 pb-20 pt-6 sm:px-8 md:pb-28 md:pt-10 lg:px-12" style={{ background: '#F6F1EB' }}>
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
             <p className="text-xs uppercase tracking-[0.28em]" style={{ color: TAUPE }}>
-              The journal
+              Journal and portfolio
             </p>
             <h2 className="mt-4 font-fraunces text-4xl font-light leading-[1.05] md:text-6xl" style={{ color: ESPRESSO }}>
               Life in <em className="italic">motion</em>
             </h2>
           </div>
           <p className="max-w-md text-[1.05rem] leading-relaxed md:col-span-5 md:col-start-8" style={{ color: TAUPE }}>
-            My videos are my travel journal: the places, the adventures and the everyday details of living abroad, filmed
-            as they happen.
+            My videos are my travel journal and my portfolio: the places, the adventures and the everyday details of
+            living abroad, filmed and edited by me.
           </p>
         </div>
 
-        <div role="tablist" aria-label="Topics" className="mt-12 flex flex-wrap gap-x-7 gap-y-3">
+        <div role="tablist" aria-label="Topics" className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
           {(['All', ...TOPICS] as const).map((t) => {
             const active = t === topic;
             return (
@@ -55,54 +56,60 @@ export default function LifeInMotion() {
           })}
         </div>
 
-        <div className="mt-10 grid grid-flow-row-dense grid-cols-2 items-start gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-7">
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-5">
           {shown.map((v, i) => (
-            <Link
-              key={v.title}
-              href="/videos"
-              className={`group block ${v.shape === 'landscape' ? 'col-span-2' : 'col-span-1'}`}
-            >
-              <div
-                className={`relative overflow-hidden rounded-2xl ${v.shape === 'landscape' ? 'aspect-[4/3] md:aspect-[16/11]' : 'aspect-[9/16]'}`}
-                style={{ background: '#E5D9CB' }}
-              >
+            <Link key={v.title} href="/videos" className="group block min-w-0">
+              <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem]" style={{ background: '#E5D9CB' }}>
                 <Image
                   src={v.image}
                   alt={v.imageAlt}
                   fill
-                  sizes={v.shape === 'landscape' ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  priority={i === 0}
+                  style={v.focus ? { objectPosition: v.focus } : undefined}
+                  priority={i < 2}
                 />
                 <span
-                  className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-sm"
+                  className="absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm"
                   style={{ background: 'rgba(246,241,235,0.75)' }}
                   aria-hidden
                 >
-                  <svg width="12" height="14" viewBox="0 0 12 14" fill={ESPRESSO}>
+                  <svg width="11" height="13" viewBox="0 0 12 14" fill={ESPRESSO}>
                     <path d="M0 0l12 7-12 7z" />
                   </svg>
                 </span>
               </div>
-              <p className="mt-4 text-xs uppercase tracking-[0.2em]" style={{ color: TAUPE }}>
+              <p className="mt-3.5 text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: TAUPE }}>
                 {v.topics.join(' · ')}
               </p>
-              <h3 className="mt-1.5 font-fraunces text-xl leading-snug md:text-2xl" style={{ color: ESPRESSO }}>
+              <h3 className="mt-1 font-fraunces text-lg leading-snug" style={{ color: ESPRESSO }}>
                 {v.title}
               </h3>
+              <p className="mt-1 text-[0.82rem] leading-snug" style={{ color: TAUPE }}>
+                {v.capability}
+              </p>
             </Link>
           ))}
           {shown.length === 0 && (
-            <p className="col-span-2 text-[1.05rem] md:col-span-4" style={{ color: TAUPE }}>
+            <p className="col-span-2 text-[1.05rem] sm:col-span-3 lg:col-span-6" style={{ color: TAUPE }}>
               New stories in this topic are on their way.
             </p>
           )}
         </div>
 
-        <div className="mt-14">
-          <Link href="/videos" className="text-[1rem] font-medium underline underline-offset-[6px]" style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}>
-            Watch the full journal
-          </Link>
+        <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-baseline md:justify-between">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[1rem]">
+            <Link href="/videos" className="font-medium underline underline-offset-[6px]" style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}>
+              Watch the full journal
+            </Link>
+            <Link href="/creative" className="underline underline-offset-[6px]" style={{ color: TAUPE, textDecorationColor: 'rgba(121,107,99,0.35)' }}>
+              See the creative portfolio
+            </Link>
+          </div>
+          <p className="max-w-sm text-xs leading-relaxed" style={{ color: TAUPE }}>
+            All work shown is independent editorial unless it says otherwise. A business that appears in it did not
+            commission it.
+          </p>
         </div>
       </div>
     </section>

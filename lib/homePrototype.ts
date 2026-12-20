@@ -16,21 +16,24 @@ export type ProtoTopic = 'Destinations' | 'Life Abroad' | 'Adventures' | 'Travel
 
 export type ProtoVideo = {
   title: string;
+  /** Travel topics, for the journal tabs. */
   topics: ProtoTopic[];
+  /** The creative capability the piece demonstrates, for clients. */
+  capability: string;
   image: string;
   imageAlt: string;
-  shape: 'landscape' | 'vertical';
-  /** Creative portfolio only: the capability the piece demonstrates. */
-  capability?: string;
+  /** CSS object-position for the 9:16 crop of a stand-in still. */
+  focus?: string;
 };
 
 export const TOPICS: ProtoTopic[] = ['Destinations', 'Life Abroad', 'Adventures', 'Travel Tips'];
 
+// Hero still, shown in a 9:16 frame. The source is square, so the crop is
+// tuned to keep Liz in frame. Provisional until a vertical reel still exists.
 export const HERO_IMAGE = {
   src: '/Blog/edge-post-hero.jpg',
   alt: 'Liz sitting on a rock above the sea in a sun hat and white skirt',
-  width: 992,
-  height: 1002,
+  focus: '62% 50%',
 };
 
 export const ABOUT_IMAGE = {
@@ -40,54 +43,53 @@ export const ABOUT_IMAGE = {
   height: 3056,
 };
 
-export const JOURNAL: ProtoVideo[] = [
+// One showcase that is both the travel journal and the creative portfolio:
+// every video carries travel topics for travellers and a capability label for
+// clients, so nothing is shown twice. Capability labels describe the work
+// itself and are provisional until Liz confirms them.
+export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Phú Quốc: Wait a Year',
     topics: ['Destinations'],
+    capability: 'Destination storytelling',
     image: '/My%20Story/happy.jpg',
     imageAlt: 'Liz smiling on a sea cliff in a pink cap',
-    shape: 'landscape',
+    focus: '30% 50%',
+  },
+  {
+    title: 'Face cream in Thailand',
+    topics: ['Travel Tips'],
+    capability: 'UGC and product storytelling',
+    image: '/FB_Pic.jpg',
+    imageAlt: 'Liz smiling at a table',
   },
   {
     title: 'Adventure Saturday: Ziplining',
     topics: ['Adventures'],
+    capability: 'Experience content',
     image: '/My%20Story/Taiwan_Gorge.jpg',
     imageAlt: 'A forested river gorge seen from above',
-    shape: 'vertical',
-  },
-  {
-    title: 'Motorbike licence',
-    topics: ['Life Abroad', 'Travel Tips'],
-    image: '/My%20Story/mountains.jpg',
-    imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
-    shape: 'vertical',
-  },
-];
-
-export const PORTFOLIO: ProtoVideo[] = [
-  {
-    title: 'Face cream in Thailand',
-    topics: ['Travel Tips'],
-    image: '/FB_Pic.jpg',
-    imageAlt: 'Liz smiling at a table',
-    shape: 'vertical',
-    capability: 'UGC and product storytelling',
   },
   {
     title: 'Phú Quốc cable car',
     topics: ['Destinations'],
+    capability: 'Cinematic destination content',
     image: '/My%20Story/Smoky_mountains.jpg',
     imageAlt: 'A pagoda on a forested mountainside above the clouds',
-    shape: 'vertical',
-    capability: 'Destination and cinematic storytelling',
+  },
+  {
+    title: 'Motorbike licence',
+    topics: ['Life Abroad', 'Travel Tips'],
+    capability: 'Educational content',
+    image: '/My%20Story/mountains.jpg',
+    imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
   },
   {
     title: '4SEAS coworking',
     topics: ['Life Abroad'],
+    capability: 'Experience and business storytelling',
     image: '/My%20Story/workingfromhoe.jpg',
     imageAlt: 'Two laptops on a beach table under colourful flags',
-    shape: 'vertical',
-    capability: 'Experience and business storytelling',
   },
 ];
 

@@ -6,7 +6,6 @@ import {
   CREATIVE_EMAIL,
   CREATIVE_INQUIRY_HREF,
   HERO_IMAGE,
-  PORTFOLIO,
   PROCESS,
   SERVICES,
 } from '@/lib/homePrototype';
@@ -38,14 +37,14 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
    separate banner, and fades into linen where the journal begins. */
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-5 pb-20 pt-12 sm:px-8 md:pb-28 md:pt-20 lg:px-12" style={{ background: SUNSET }}>
+    <section className="relative overflow-hidden px-5 pb-14 pt-12 sm:px-8 md:pb-20 md:pt-16 lg:px-12" style={{ background: SUNSET }}>
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
         style={{ background: `linear-gradient(to bottom, rgba(246,241,235,0) 0%, ${LINEN} 100%)` }}
         aria-hidden
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-6 lg:col-span-5">
+        <div className="md:col-span-7 lg:col-span-6">
           <Eyebrow>Travel · Life abroad · Visual stories</Eyebrow>
           <h1
             className="mt-6 font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5.4rem]"
@@ -72,18 +71,39 @@ function Hero() {
               Work with me
             </Link>
           </div>
+          <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
+            Travel creator and video storyteller, based in Chiang Mai. Nearly two decades in enterprise technology
+            before that.
+          </p>
         </div>
 
-        <div className="relative md:col-span-6 lg:col-span-7">
-          <div className="relative ml-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden rounded-[2rem] md:aspect-[5/6]" style={{ background: OAT }}>
-            <Image
-              src={HERO_IMAGE.src}
-              alt={HERO_IMAGE.alt}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="object-cover"
-            />
+        {/* Vertical 9:16 still in a soft arch: the shape of the work itself. */}
+        <div className="relative md:col-span-5 lg:col-span-6">
+          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:ml-auto md:mr-4 lg:mr-16 lg:max-w-[360px]">
+            <div className="absolute -right-4 top-10 h-full w-full rounded-t-full rounded-b-[2rem]" style={{ background: 'rgba(217,206,223,0.55)' }} aria-hidden />
+            <div
+              className="relative aspect-[9/16] w-full overflow-hidden rounded-t-full rounded-b-[2rem]"
+              style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)' }}
+            >
+              <Image
+                src={HERO_IMAGE.src}
+                alt={HERO_IMAGE.alt}
+                fill
+                priority
+                sizes="(max-width: 768px) 300px, 360px"
+                className="object-cover"
+                style={{ objectPosition: HERO_IMAGE.focus }}
+              />
+              <span
+                className="absolute bottom-5 left-5 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-sm"
+                style={{ background: 'rgba(246,241,235,0.78)' }}
+                aria-hidden
+              >
+                <svg width="12" height="14" viewBox="0 0 12 14" fill={ESPRESSO}>
+                  <path d="M0 0l12 7-12 7z" />
+                </svg>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -177,32 +197,7 @@ function CreativeWork() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-7">
-          {PORTFOLIO.map((v) => (
-            <Link key={v.title} href="/creative" className={`group block ${v === PORTFOLIO[2] ? 'col-span-2 md:col-span-1' : ''}`}>
-              <div className={`relative overflow-hidden rounded-2xl ${v === PORTFOLIO[2] ? 'aspect-[4/3] md:aspect-[9/14]' : 'aspect-[9/14]'}`} style={{ background: OAT }}>
-                <Image
-                  src={v.image}
-                  alt={v.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mt-4 text-xs uppercase tracking-[0.2em]" style={{ color: TAUPE }}>
-                {v.capability}
-              </p>
-              <h3 className="mt-1.5 font-fraunces text-xl leading-snug md:text-2xl" style={{ color: ESPRESSO }}>
-                {v.title}
-              </h3>
-              <p className="mt-1 text-sm" style={{ color: TAUPE }}>
-                Independent editorial
-              </p>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-20 grid gap-14 md:grid-cols-12">
+        <div className="mt-14 grid gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="text-xs uppercase tracking-[0.22em]" style={{ color: TAUPE }}>
               What I make
@@ -238,8 +233,11 @@ function CreativeWork() {
               ))}
             </ol>
             <p className="mt-6 text-sm leading-relaxed" style={{ color: TAUPE }}>
-              Work shown here is independent editorial unless it says otherwise. A business that appears in it did not
-              commission it.
+              Packages, turnaround and usage terms are on the{' '}
+              <Link href="/creative" className="underline underline-offset-2" style={{ color: ESPRESSO }}>
+                Work With Me page
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -258,7 +256,7 @@ function CreativeWork() {
               Start a project
             </a>
             <Link href="/creative" className="text-sm underline underline-offset-4" style={{ color: TAUPE }}>
-              See the full portfolio
+              Packages and portfolio
             </Link>
           </div>
         </div>
