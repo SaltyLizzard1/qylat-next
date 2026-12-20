@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Cinzel } from 'next/font/google';
+import { Cormorant_Garamond, Cinzel, Fraunces, Inter, Caveat } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import {
@@ -22,6 +22,29 @@ const cinzel = Cinzel({
   weight: ['400', '600', '700'],
   subsets: ['latin'],
   variable: '--font-cinzel',
+  display: 'swap',
+});
+
+// Homepage redesign prototype: editorial serif, clean sans and a sparing
+// handwritten accent. Existing pages keep Cormorant Garamond and Cinzel.
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  display: 'swap',
+  style: ['normal', 'italic'],
+  axes: ['opsz', 'SOFT'],
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const caveat = Caveat({
+  weight: ['500'],
+  subsets: ['latin'],
+  variable: '--font-caveat',
   display: 'swap',
 });
 
@@ -57,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${cinzel.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${cinzel.variable} ${fraunces.variable} ${inter.variable} ${caveat.variable}`}>
       <body suppressHydrationWarning>
         {children}
         <Analytics />

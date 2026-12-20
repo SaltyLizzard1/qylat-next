@@ -4,6 +4,9 @@
 @theme {
   --font-cormorant: var(--font-cormorant);
   --font-cinzel: var(--font-cinzel);
+  --font-fraunces: var(--font-fraunces);
+  --font-inter: var(--font-inter);
+  --font-caveat: var(--font-caveat);
 }
 
 @layer base {
