@@ -18,6 +18,7 @@ const NAV: NavItem[] = [
   { label: 'Idea To Plan', type: 'scroll', id: 'idea-to-plan' },
   { label: 'Work With Me', type: 'scroll', id: 'work-with-me' },
   { label: 'Leap Log', type: 'scroll', id: 'the-leap-log' },
+  { label: 'Videos', type: 'link', href: '/videos' },
 ];
 
 export default function Header() {

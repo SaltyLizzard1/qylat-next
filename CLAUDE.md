@@ -136,7 +136,8 @@ Cormorant Garamond and Cinzel (display accent) both load via `next/font/google` 
 ## Component conventions
 
 - Header nav order: My Story, What's Stopping You, Leap Calculator, Discover Your Idea, Idea To Plan,
-  Work With Me, Leap Log
+  Work With Me, Leap Log, Videos. Creative services is reached from /videos, every watch page and the
+  footer, not the header
 - Interactive components are `'use client'`
 - Email capture goes through `subscribe()` in `lib/emailSources.ts`, which posts to `/api/subscribe`.
   Nothing posts to Kit any more. Every form is a source in that file's registry and maps to a purpose;
