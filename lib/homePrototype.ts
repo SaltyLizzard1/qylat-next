@@ -93,15 +93,18 @@ export const SHOWCASE: ProtoVideo[] = [
   },
 ];
 
-export const SERVICES = [
-  { name: 'Original video content', line: 'Concept, filming and edit, made for where it will be watched.' },
-  { name: 'UGC and product storytelling', line: 'Real use, real places, from a customer’s point of view.' },
-  { name: 'Destination and experience content', line: 'What a place or a stay actually feels like.' },
-  { name: 'Educational content', line: 'Clear explainers that help people decide and act.' },
-  { name: 'Creative editing and compilation', line: 'A finished story built from footage you already have.' },
+// Capability mosaic for the Work With Me section: the same stills as the
+// showcase, cropped differently and labelled by capability only. Provisional.
+export const CAPABILITIES = [
+  { label: 'UGC and product', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },
+  { label: 'Destination', image: '/My%20Story/Smoky_mountains.jpg', alt: 'A pagoda on a forested mountainside above the clouds', focus: '50% 40%' },
+  { label: 'Experience and lifestyle', image: '/My%20Story/workingfromhoe.jpg', alt: 'Two laptops on a beach table under colourful flags', focus: '50% 30%' },
 ];
 
-export const PROCESS = ['Brief', 'Plan', 'Film', 'Edit', 'Deliver'];
+export const BRIDGE_IMAGE = {
+  src: '/My%20Story/bagspacked.jpg',
+  alt: 'Packed suitcases and bags waiting by the door',
+};
 
 export const CREATIVE_EMAIL = 'liz@quityourlifeandtravel.com';
 export const CREATIVE_INQUIRY_HREF =

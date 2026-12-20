@@ -74,80 +74,66 @@ function FooterNewsletter() {
   );
 }
 
-const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
-  {
-    title: 'QYLAT',
-    links: [
-      { label: 'Explore', href: '/#life-in-motion' },
-      { label: 'Watch', href: '/videos' },
-      { label: 'About', href: '/about' },
-      { label: 'Work With Me', href: '/creative' },
-    ],
-  },
-  {
-    title: 'Make the Leap',
-    links: [
-      { label: 'My Story', href: '/story' },
-      { label: 'Leap Calculator', href: '/calculator' },
-      { label: "What's Stopping You", href: '/whats-stopping-you' },
-      { label: 'Find Your Path', href: '/assessment' },
-      { label: 'IdeaToPlan', href: 'https://ideatoplan.to', external: true },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: [
-      { label: 'Email', href: 'mailto:liz@quityourlifeandtravel.com', external: true },
-      { label: 'Instagram', href: 'https://www.instagram.com/liz_alfond/', external: true },
-      { label: 'Facebook', href: 'https://www.facebook.com/liz.alfond', external: true },
-      { label: 'TikTok', href: 'https://www.tiktok.com/@quityourlifeandtravel', external: true },
-    ],
-  },
+// Kept short on purpose: the header already carries the main navigation, so
+// the footer holds the leap resources, the newsletter, social and legal.
+const LEAP_LINKS: { label: string; href: string; external?: boolean }[] = [
+  { label: 'My Story', href: '/story' },
+  { label: 'Leap Calculator', href: '/calculator' },
+  { label: "What's Stopping You", href: '/whats-stopping-you' },
+  { label: 'IdeaToPlan', href: 'https://ideatoplan.to', external: true },
+];
+
+const SOCIAL = [
+  { label: 'Email', href: 'mailto:liz@quityourlifeandtravel.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/liz_alfond/' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@quityourlifeandtravel' },
+  { label: 'Facebook', href: 'https://www.facebook.com/liz.alfond' },
 ];
 
 export default function Footer() {
   return (
     <footer style={{ background: '#E5D9CB', color: ESPRESSO }}>
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-12 md:py-20 lg:px-12">
-        <div className="md:col-span-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-12 md:py-16 lg:px-12">
+        <div className="md:col-span-5">
           <p className="font-fraunces text-2xl font-medium tracking-[0.22em]">QYLAT</p>
           <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed" style={{ color: TAUPE }}>
-            Travel, life abroad and visual storytelling, from Chiang Mai and wherever the road goes next.
+            Travel, life abroad and visual stories, from Chiang Mai.
           </p>
-          <div className="mt-8 max-w-xs">
-            <FooterNewsletter />
-          </div>
         </div>
-        {COLUMNS.map((col) => (
-          <div key={col.title} className="md:col-span-2 md:col-start-auto">
-            <p className="text-xs uppercase tracking-[0.22em]" style={{ color: TAUPE }}>
-              {col.title}
-            </p>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  {l.external ? (
-                    <a
-                      href={l.href}
-                      {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="text-[0.95rem] underline-offset-4 hover:underline"
-                    >
-                      {l.label}
-                    </a>
-                  ) : (
-                    <Link href={l.href} className="text-[0.95rem] underline-offset-4 hover:underline">
-                      {l.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="md:col-span-3">
+          <p className="text-xs uppercase tracking-[0.22em]" style={{ color: TAUPE }}>
+            Make the leap
+          </p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 md:grid-cols-1">
+            {LEAP_LINKS.map((l) => (
+              <li key={l.label}>
+                {l.external ? (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[0.95rem] underline-offset-4 hover:underline">
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link href={l.href} className="text-[0.95rem] underline-offset-4 hover:underline">
+                    {l.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 md:col-span-4">
+          <FooterNewsletter />
+        </div>
       </div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 pb-10 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12" style={{ color: TAUPE }}>
-        <p>© 2026 Quit Your Life and Travel. All rights reserved.</p>
-        <p className="flex gap-5">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t px-5 py-7 text-xs sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.2)' }}>
+        <p className="flex flex-wrap gap-x-5 gap-y-2 text-[0.85rem]" style={{ color: ESPRESSO }}>
+          {SOCIAL.map((l) => (
+            <a key={l.label} href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="underline-offset-4 hover:underline">
+              {l.label}
+            </a>
+          ))}
+        </p>
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span>© 2026 Quit Your Life and Travel. All rights reserved.</span>
           <Link href="/privacy" className="hover:underline">Privacy</Link>
           <Link href="/terms" className="hover:underline">Terms</Link>
           <Link href="/faq" className="hover:underline">FAQ</Link>

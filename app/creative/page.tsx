@@ -7,6 +7,7 @@ import VideoGrid from '../../components/VideoGrid';
 import SampleDataBanner from '../../components/SampleDataBanner';
 import { pageMetadata } from '@/lib/siteMetadata';
 import { getVideoLibrary, groupByTerm } from '@/lib/videos';
+import { PROCESS, SERVICES } from '@/lib/creativeOffer';
 
 export const revalidate = 3600;
 
@@ -137,6 +138,33 @@ export default async function CreativePage() {
             )}
           </div>
         </div>
+
+        <section id="services" className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 md:pt-14 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <h2 className="font-cormorant text-3xl font-bold text-gray-900 md:text-4xl">What I make</h2>
+              <ul className="mt-4">
+                {SERVICES.map((s) => (
+                  <li key={s.name} className="grid gap-1 border-t border-gray-100 py-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6">
+                    <span className="font-semibold text-gray-900">{s.name}</span>
+                    <span className="text-gray-600">{s.line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="md:col-span-4 md:col-start-9">
+              <h2 className="font-cormorant text-3xl font-bold text-gray-900 md:text-4xl">How a project runs</h2>
+              <ol className="mt-4 space-y-2">
+                {PROCESS.map((step, i) => (
+                  <li key={step} className="flex items-baseline gap-3 text-gray-900">
+                    <span className="text-sm text-gray-500">0{i + 1}</span>
+                    <span className="text-lg">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
 
         <section id="inquiry" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
           <div className="rounded-2xl p-6 text-center shadow-xl md:p-10" style={{ background: '#EBF0E6', border: '1px solid rgba(45,80,22,0.15)' }}>
