@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import VideoCard from '../../components/VideoCard';
+import VideoGrid from '../../components/VideoGrid';
 import SampleDataBanner from '../../components/SampleDataBanner';
 import { pageMetadata } from '@/lib/siteMetadata';
 import { getVideoLibrary, groupByTerm } from '@/lib/videos';
@@ -11,7 +12,7 @@ export const revalidate = 3600;
 
 const TITLE = 'Videos | Quit Your Life and Travel';
 const DESCRIPTION =
-  'Short videos on moving abroad and everyday life in Chiang Mai: visas, money, food, festivals and the practical details nobody tells you.';
+  'Short videos about travel, living abroad and building a life on your own terms: places, food, money, paperwork and the practical details nobody tells you.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const library = await getVideoLibrary();
@@ -39,7 +40,8 @@ export default async function VideosPage() {
         <section className="mx-auto max-w-6xl px-4 pt-10 pb-6 sm:px-6 md:pt-14 lg:px-8">
           <h1 className="font-cormorant text-4xl font-bold leading-tight text-gray-900 md:text-5xl">Videos</h1>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-600 md:text-xl">
-            Short videos on moving abroad and everyday life in Chiang Mai. Pick a topic below, or scroll for
+            Short videos about travel, living abroad and building a life on your own terms. Places worth seeing,
+            food worth finding, and the practical details nobody tells you. Pick a topic below, or scroll for
             everything.
           </p>
 
@@ -77,10 +79,8 @@ export default async function VideosPage() {
               <section key={term.slug} id={term.slug} className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-10 lg:px-8">
                 <h2 className="font-cormorant text-3xl font-bold text-gray-900 md:text-4xl">{term.title}</h2>
                 {term.description && <p className="mt-2 max-w-3xl text-gray-600">{term.description}</p>}
-                <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {inTopic.map((video, j) => (
-                    <VideoCard key={video.slug} video={video} priority={i === 0 && j < 3} />
-                  ))}
+                <div className="mt-6">
+                  <VideoGrid videos={inTopic} render={(video, j) => <VideoCard video={video} priority={i === 0 && j < 3} />} />
                 </div>
               </section>
             ))}
@@ -90,10 +90,11 @@ export default async function VideosPage() {
                 <h2 className="font-cormorant text-3xl font-bold text-gray-900 md:text-4xl">
                   {groups.length > 0 ? 'More videos' : 'All videos'}
                 </h2>
-                <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {untagged.map((video, j) => (
-                    <VideoCard key={video.slug} video={video} priority={groups.length === 0 && j < 3} />
-                  ))}
+                <div className="mt-6">
+                  <VideoGrid
+                    videos={untagged}
+                    render={(video, j) => <VideoCard video={video} priority={groups.length === 0 && j < 3} />}
+                  />
                 </div>
               </section>
             )}

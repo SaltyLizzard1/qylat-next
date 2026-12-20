@@ -11,7 +11,9 @@
  * Sanity for real content. Every video points at YouTube's first public
  * upload (jNQXAC9IVRw) so the embed can be tested, and every title says it
  * is a sample. Records deliberately leave out different optional fields to
- * exercise the missing-field paths.
+ * exercise the missing-field paths. Three are marked vertical to exercise the
+ * 9:16 layout; because the shared test clip is itself 4:3, those show it
+ * letterboxed in the player, which a real vertical Short does not.
  */
 
 const term = (title: string, slug: string, description: string | null = null) => ({ title, slug, description });
@@ -46,6 +48,7 @@ export const SAMPLE_VIDEO_DATA = {
   videos: [
     {
       _id: 'sample-1',
+      aspectRatio: 'landscape',
       _updatedAt: '2026-12-01T00:00:00Z',
       title: 'Sample video: a visa agency walkthrough',
       slug: 'sample-visa-agency-walkthrough',
@@ -63,6 +66,7 @@ export const SAMPLE_VIDEO_DATA = {
     },
     {
       _id: 'sample-2',
+      aspectRatio: 'vertical',
       _updatedAt: '2026-12-01T00:00:00Z',
       title: 'Sample video: opening a bank account abroad',
       slug: 'sample-bank-account-abroad',
@@ -77,6 +81,7 @@ export const SAMPLE_VIDEO_DATA = {
     },
     {
       _id: 'sample-3',
+      aspectRatio: 'vertical',
       _updatedAt: '2026-12-01T00:00:00Z',
       title: 'Sample video: an afternoon at a neighborhood cafe',
       slug: 'sample-neighborhood-cafe',
@@ -91,6 +96,7 @@ export const SAMPLE_VIDEO_DATA = {
     },
     {
       _id: 'sample-4',
+      aspectRatio: 'landscape',
       _updatedAt: '2026-12-01T00:00:00Z',
       title: 'Sample video: flower festival highlights',
       slug: 'sample-flower-festival',
@@ -106,6 +112,7 @@ export const SAMPLE_VIDEO_DATA = {
     },
     {
       _id: 'sample-5',
+      aspectRatio: 'vertical',
       _updatedAt: '2026-12-01T00:00:00Z',
       title: 'Sample video: setting up a phone number for life abroad',
       slug: 'sample-phone-number-abroad',

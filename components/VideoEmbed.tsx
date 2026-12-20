@@ -9,6 +9,8 @@ type Props = {
   title: string;
   thumbnailUrl: string;
   thumbnailAlt: string;
+  /** The shape the video was filmed in. The frame matches it, so nothing is cropped. */
+  aspectRatio?: 'landscape' | 'vertical';
   /** Load the thumbnail eagerly: true on a watch page, where the player is above the fold. */
   priority?: boolean;
 };
@@ -19,14 +21,28 @@ type Props = {
  * to watch. The privacy-enhanced youtube-nocookie.com host is used for the
  * same reason. A plain link to YouTube sits under the player so the video is
  * reachable without JavaScript or if the embed is blocked.
+ *
+ * A vertical video gets a 9:16 frame, centred and capped so the whole frame
+ * fits on screen on a laptop as well as on a phone.
  */
-export default function VideoEmbed({ youtubeId, title, thumbnailUrl, thumbnailAlt, priority = false }: Props) {
+export default function VideoEmbed({
+  youtubeId,
+  title,
+  thumbnailUrl,
+  thumbnailAlt,
+  aspectRatio = 'landscape',
+  priority = false,
+}: Props) {
   const [playing, setPlaying] = useState(false);
-  const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
+  const vertical = aspectRatio === 'vertical';
+  const watchUrl = vertical ? `https://www.youtube.com/shorts/${youtubeId}` : `https://www.youtube.com/watch?v=${youtubeId}`;
 
   return (
-    <div>
-      <div className="relative w-full aspect-video overflow-hidden rounded-xl shadow-lg" style={{ background: '#2C3340' }}>
+    <div className={vertical ? 'mx-auto w-full' : undefined} style={vertical ? { maxWidth: 'min(380px, calc(78vh * 9 / 16))' } : undefined}>
+      <div
+        className={`relative w-full overflow-hidden rounded-xl shadow-lg ${vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
+        style={{ background: '#2C3340' }}
+      >
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
@@ -47,11 +63,11 @@ export default function VideoEmbed({ youtubeId, title, thumbnailUrl, thumbnailAl
               src={thumbnailUrl}
               alt={thumbnailAlt}
               fill
-              sizes="(max-width: 1024px) 100vw, 896px"
+              sizes={vertical ? '380px' : '(max-width: 1024px) 100vw, 896px'}
               className="object-cover"
               priority={priority}
             />
-            <span className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
+            <span className="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5" />
             <span
               className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full md:h-20 md:w-20"
               style={{

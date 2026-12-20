@@ -101,7 +101,7 @@ export default function Footer() {
               </Link>
               <span className="mx-2">·</span>
               <Link href="/creative" className="underline underline-offset-2 hover:text-[#2D1A00]/80 transition-colors">
-                Creative work
+                Creative services
               </Link>
             </p>
           </div>

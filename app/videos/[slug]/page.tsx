@@ -5,6 +5,7 @@ import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import VideoEmbed from '../../../components/VideoEmbed';
 import VideoCard from '../../../components/VideoCard';
+import VideoGrid from '../../../components/VideoGrid';
 import SampleDataBanner from '../../../components/SampleDataBanner';
 import { pageMetadata, SITE_URL } from '@/lib/siteMetadata';
 import { formatPostDate } from '@/lib/posts';
@@ -96,6 +97,7 @@ export default async function VideoPage({ params }: Props) {
             title={video.title}
             thumbnailUrl={video.thumbnailUrl}
             thumbnailAlt={video.thumbnailAlt}
+            aspectRatio={video.aspectRatio}
             priority
           />
 
@@ -146,10 +148,8 @@ export default async function VideoPage({ params }: Props) {
         {related.length > 0 && (
           <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
             <h2 className="font-cormorant text-2xl font-bold text-gray-900 md:text-3xl">More videos</h2>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((v) => (
-                <VideoCard key={v.slug} video={v} />
-              ))}
+            <div className="mt-5">
+              <VideoGrid videos={related} render={(v) => <VideoCard video={v} />} />
             </div>
           </section>
         )}

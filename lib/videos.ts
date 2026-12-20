@@ -25,11 +25,15 @@ export type VideoTerm = {
 
 export type WorkType = 'editorial' | 'client';
 
+/** How the video was filmed. Frames are never cropped to the other shape. */
+export type AspectRatio = 'landscape' | 'vertical';
+
 export type Video = {
   id: string;
   title: string;
   slug: string;
   youtubeId: string;
+  aspectRatio: AspectRatio;
   workType: WorkType;
   brandName: string | null;
   summary: string | null;
@@ -63,6 +67,7 @@ const VIDEO_FIELDS = `
   title,
   "slug": slug.current,
   youtubeId,
+  aspectRatio,
   workType,
   brandName,
   summary,
@@ -82,9 +87,10 @@ const VIDEO_FIELDS = `
 const LIBRARY_QUERY = `{
   "videos": *[_type == "video" && defined(slug.current) && defined(youtubeId)]
     | order(coalesce(publishedAt, _createdAt) desc) { ${VIDEO_FIELDS} },
-  "topics": *[_type == "videoTopic" && defined(slug.current)] | order(title asc) { ${TERM_FIELDS} },
+  "topics": *[_type == "videoTopic" && defined(slug.current)]
+    | order(coalesce(displayOrder, 999999) asc, title asc) { ${TERM_FIELDS} },
   "capabilities": *[_type == "creativeCapability" && defined(slug.current)]
-    | order(_createdAt asc) { ${TERM_FIELDS} }
+    | order(coalesce(displayOrder, 999999) asc, title asc) { ${TERM_FIELDS} }
 }`;
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -111,12 +117,16 @@ export function youtubeThumbnail(youtubeId: string): string {
 function toVideo(raw: RawVideo): Video | null {
   if (!raw?.slug || typeof raw.youtubeId !== 'string' || !YOUTUBE_ID.test(raw.youtubeId)) return null;
   const hasThumb = Boolean(raw.thumbnail?.asset);
+  // Anything other than an explicit "vertical" is landscape, the schema default.
+  const aspectRatio: AspectRatio = raw.aspectRatio === 'vertical' ? 'vertical' : 'landscape';
+  const vertical = aspectRatio === 'vertical';
   const duration = Number.isInteger(raw.durationSeconds) && raw.durationSeconds > 0 ? raw.durationSeconds : null;
   return {
     id: raw._id,
     title: raw.title || 'Untitled video',
     slug: raw.slug,
     youtubeId: raw.youtubeId,
+    aspectRatio,
     // Anything other than an explicit "client" is treated as editorial, so a
     // missing value can never present work as commissioned.
     workType: raw.workType === 'client' ? 'client' : 'editorial',
@@ -124,11 +134,14 @@ function toVideo(raw: RawVideo): Video | null {
     summary: raw.summary?.trim() || null,
     transcript: raw.transcript?.trim() || null,
     durationSeconds: duration,
+    // A Sanity thumbnail is cropped to the video's own shape, honouring its
+    // hotspot. YouTube's fallback is 4:3; a vertical Short sits pillarboxed in
+    // its centre, so the card's 9:16 centre crop shows the frame itself.
     thumbnailUrl: hasThumb
-      ? urlFor(raw.thumbnail).width(960).height(540).fit('crop').url()
+      ? urlFor(raw.thumbnail).width(vertical ? 540 : 960).height(vertical ? 960 : 540).fit('crop').url()
       : youtubeThumbnail(raw.youtubeId),
-    thumbnailWidth: hasThumb ? 960 : 480,
-    thumbnailHeight: hasThumb ? 540 : 360,
+    thumbnailWidth: hasThumb ? (vertical ? 540 : 960) : 480,
+    thumbnailHeight: hasThumb ? (vertical ? 960 : 540) : 360,
     thumbnailAlt: raw.thumbnailAlt?.trim() || raw.title || 'Video thumbnail',
     showOnCreative: raw.showOnCreative === true,
     publishedAt: raw.publishedAt || null,
