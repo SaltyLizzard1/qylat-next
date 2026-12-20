@@ -124,8 +124,10 @@ export default function Header() {
             <QylatLogo className="h-14 w-[176px] lg:h-16 lg:w-[201px] block" />
           </button>
 
-          {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-4 ml-auto">
+          {/* DESKTOP NAV: inline from 1400px, the width the full pill row needs
+              without running off the right edge. Below that the menu button
+              shows. The old tablet row (768 to 1023px) overflowed and is gone. */}
+          <nav className="hidden min-[1400px]:flex items-center gap-4 ml-auto">
             {NAV.map((item) => (
               <button
                 key={item.label}
@@ -138,24 +140,10 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* TABLET NAV */}
-          <nav className="hidden md:flex lg:hidden items-center gap-3 ml-auto">
-            {NAV.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleNavClick(item)}
-                className={navPill}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* MOBILE HAMBURGER */}
+          {/* MENU BUTTON: phones, tablets and laptops narrower than 1400px */}
           <button
             type="button"
-            className="md:hidden p-2 rounded-full bg-white text-[#2D1A00] border border-white/80 shadow-sm ml-auto"
+            className="min-[1400px]:hidden p-2 rounded-full bg-white text-[#2D1A00] border border-white/80 shadow-sm ml-auto"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -166,8 +154,8 @@ export default function Header() {
 
       {/* MOBILE MENU */}
       {isMobileMenuOpen && (
-        <div className={`md:hidden border-t border-[#7a8f6c]/60 animate-fade-in ${headerBg} shadow-inner`}>
-          <nav className="flex flex-col gap-2 px-4 py-4">
+        <div className={`min-[1400px]:hidden border-t border-[#7a8f6c]/60 animate-fade-in ${headerBg} shadow-inner`}>
+          <nav className="flex flex-col gap-2 px-4 py-4 md:mx-auto md:max-w-md">
             {NAV.map((item) => (
               <button
                 key={item.label}
