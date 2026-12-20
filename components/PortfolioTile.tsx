@@ -29,7 +29,7 @@ export default function PortfolioTile({ video, priority = false }: Props) {
         src={video.thumbnailUrl}
         alt={video.thumbnailAlt}
         fill
-        sizes={vertical ? '(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 17vw' : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+        sizes={vertical ? '(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw' : '(max-width: 768px) 100vw, (max-width: 1024px) 67vw, 50vw'}
         className="object-cover"
         priority={priority}
         loading={priority ? 'eager' : 'lazy'}
@@ -44,7 +44,8 @@ export default function PortfolioTile({ video, priority = false }: Props) {
       >
         {workTypeLabel(video)}
       </span>
-      {video.durationSeconds && (
+      {/* Duration only on landscape tiles: on a narrow vertical tile it would crowd the label. */}
+      {video.durationSeconds && !vertical && (
         <span className="absolute right-3 top-3 rounded px-1.5 py-0.5 text-[11px] font-semibold text-white" style={{ background: 'rgba(0,0,0,0.6)' }}>
           {formatDuration(video.durationSeconds)}
         </span>

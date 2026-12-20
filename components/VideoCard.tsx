@@ -27,7 +27,7 @@ export default function VideoCard({ video, priority = false }: Props) {
           src={video.thumbnailUrl}
           alt={video.thumbnailAlt}
           fill
-          sizes={vertical ? '(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 17vw' : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+          sizes={vertical ? '(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw' : '(max-width: 768px) 100vw, (max-width: 1024px) 67vw, 50vw'}
           className="object-cover"
           priority={priority}
           loading={priority ? 'eager' : 'lazy'}
