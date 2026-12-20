@@ -19,6 +19,11 @@ const LINEN = '#F6F1EB';
 const OAT = '#E5D9CB';
 const TAUPE = '#796B63';
 const ESPRESSO = '#302B29';
+// Arch frames: a true semicircle on top, soft corners below. The vertical
+// radius is a share of the height (half the width over the height), so the
+// browser never scales the bottom corners away.
+const ARCH_9_16 = '50% 50% 2rem 2rem / 28.125% 28.125% 2rem 2rem';
+const ARCH_3_4 = '50% 50% 2rem 2rem / 37.5% 37.5% 2rem 2rem';
 const SUNSET = 'linear-gradient(135deg, #E6C3B1 0%, #F6F1EB 52%, #D9CEDF 100%)';
 
 const primaryBtn = {
@@ -81,10 +86,10 @@ function Hero() {
         {/* Vertical 9:16 still in a soft arch: the shape of the work itself. */}
         <div className="relative md:col-span-5 lg:col-span-6">
           <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:ml-auto md:mr-4 lg:mr-16 lg:max-w-[360px]">
-            <div className="absolute -right-4 top-10 h-full w-full rounded-t-full rounded-b-[2rem]" style={{ background: 'rgba(217,206,223,0.55)' }} aria-hidden />
+            <div className="absolute -right-4 top-10 h-full w-full" style={{ background: 'rgba(217,206,223,0.55)', borderRadius: ARCH_9_16 }} aria-hidden />
             <div
-              className="relative aspect-[9/16] w-full overflow-hidden rounded-t-full rounded-b-[2rem]"
-              style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)' }}
+              className="relative aspect-[9/16] w-full overflow-hidden"
+              style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)', borderRadius: ARCH_9_16 }}
             >
               <Image
                 src={HERO_IMAGE.src}
@@ -119,7 +124,7 @@ function AboutLiz() {
     <section className="overflow-hidden px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: `linear-gradient(180deg, ${LINEN} 0%, #EFE7EE 100%)` }}>
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-12 md:gap-10">
         <div className="relative mx-auto w-full max-w-[340px] pb-14 pr-14 md:col-span-5 md:max-w-none md:pb-20 md:pr-20">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[2rem]" style={{ background: OAT }}>
+          <div className="relative aspect-[3/4] overflow-hidden" style={{ background: OAT, borderRadius: ARCH_3_4 }}>
             <Image src={ABOUT_IMAGE.src} alt={ABOUT_IMAGE.alt} fill sizes="(max-width: 768px) 280px, 30vw" className="object-cover" />
           </div>
           <figure className="absolute bottom-0 right-0 w-[46%] rotate-[3deg]">
@@ -192,7 +197,7 @@ function CreativeWork() {
         </div>
 
         {/* Mobile: a swipeable strip. Desktop: a staggered row. */}
-        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+        <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {CAPABILITIES.map((c, i) => (
             <Link key={c.label} href="/creative" className={`group block w-[68%] flex-none snap-start md:w-auto ${i % 2 === 1 ? 'md:mt-12' : ''}`}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]" style={{ background: OAT }}>
