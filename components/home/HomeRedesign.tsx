@@ -143,21 +143,15 @@ function AboutLiz() {
             Hi, I&apos;m Liz.
           </h2>
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Nearly two decades in corporate tech, then a one-way ticket to Thailand. Now I tell stories with a camera,
-            and the technologist never left: I plan before I film and I sweat the edit.
+            Two decades in technology, a one-way ticket to Thailand and an endless curiosity about the world. Today, I
+            bring an engineer&apos;s mind and an adventurous spirit to visual storytelling.
           </p>
 
-          <div className="mt-9 flex max-w-md items-center gap-4">
-            <div className="min-w-0">
-              <p className="text-[0.68rem] uppercase tracking-[0.22em]" style={{ color: TAUPE }}>Then</p>
-              <p className="mt-1 font-fraunces text-lg leading-snug" style={{ color: ESPRESSO }}>Enterprise technology</p>
-            </div>
-            <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, #E6C3B1, #D9CEDF)' }} aria-hidden />
-            <div className="min-w-0 text-right">
-              <p className="text-[0.68rem] uppercase tracking-[0.22em]" style={{ color: TAUPE }}>Now</p>
-              <p className="mt-1 font-fraunces text-lg leading-snug" style={{ color: ESPRESSO }}>Video, from Chiang Mai</p>
-            </div>
-          </div>
+          <p className="mt-9 flex max-w-md items-center gap-4 font-fraunces text-lg leading-snug md:text-xl" style={{ color: ESPRESSO }}>
+            <span className="min-w-0">An analytical mind.</span>
+            <span className="h-px min-w-6 flex-1" style={{ background: 'linear-gradient(90deg, #E6C3B1, #D9CEDF)' }} aria-hidden />
+            <span className="min-w-0 text-right italic">An adventurous spirit.</span>
+          </p>
 
           <p className="mt-9 font-caveat text-3xl" style={{ color: TAUPE }}>
             Liz
@@ -221,7 +215,7 @@ function CreativeWork() {
             style={{ background: 'linear-gradient(160deg, #E6C3B1 0%, #EFE2DA 45%, #D9CEDF 100%)' }}
           >
             <p className="font-fraunces text-[1.7rem] font-light leading-tight" style={{ color: ESPRESSO }}>
-              Editing and compilation, from footage <em className="italic">you</em> already have.
+              Video Editing &amp; <em className="italic">Compilation</em>
             </p>
             <span className="mt-10 text-sm font-medium underline underline-offset-4" style={{ color: ESPRESSO }}>
               See all the work

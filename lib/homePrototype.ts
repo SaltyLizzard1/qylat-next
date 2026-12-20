@@ -45,13 +45,13 @@ export const ABOUT_IMAGE = {
 
 // One showcase that is both the travel journal and the creative portfolio:
 // every video carries travel topics for travellers and a capability label for
-// clients, so nothing is shown twice. Capability labels describe the work
-// itself and are provisional until Liz confirms them.
+// clients, so nothing is shown twice. Capability labels use the four approved
+// homepage capabilities.
 export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Phú Quốc: Wait a Year',
     topics: ['Destinations'],
-    capability: 'Destination storytelling',
+    capability: 'Travel & Destination Content',
     image: '/My%20Story/happy.jpg',
     imageAlt: 'Liz smiling on a sea cliff in a pink cap',
     focus: '30% 50%',
@@ -59,46 +59,47 @@ export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Face cream in Thailand',
     topics: ['Travel Tips'],
-    capability: 'UGC and product storytelling',
+    capability: 'Product Storytelling & UGC',
     image: '/FB_Pic.jpg',
     imageAlt: 'Liz smiling at a table',
   },
   {
     title: 'Adventure Saturday: Ziplining',
     topics: ['Adventures'],
-    capability: 'Experience content',
+    capability: 'Lifestyle & Experience Content',
     image: '/My%20Story/Taiwan_Gorge.jpg',
     imageAlt: 'A forested river gorge seen from above',
   },
   {
     title: 'Phú Quốc cable car',
     topics: ['Destinations'],
-    capability: 'Cinematic destination content',
+    capability: 'Travel & Destination Content',
     image: '/My%20Story/Smoky_mountains.jpg',
     imageAlt: 'A pagoda on a forested mountainside above the clouds',
   },
   {
     title: 'Motorbike licence',
     topics: ['Life Abroad', 'Travel Tips'],
-    capability: 'Educational content',
+    capability: 'Lifestyle & Experience Content',
     image: '/My%20Story/mountains.jpg',
     imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
   },
   {
     title: '4SEAS coworking',
     topics: ['Life Abroad'],
-    capability: 'Experience and business storytelling',
+    capability: 'Lifestyle & Experience Content',
     image: '/My%20Story/workingfromhoe.jpg',
     imageAlt: 'Two laptops on a beach table under colourful flags',
   },
 ];
 
 // Capability mosaic for the Work With Me section: the same stills as the
-// showcase, cropped differently and labelled by capability only. Provisional.
+// showcase, cropped differently, until distinct video stills replace them.
+// Labels are the four approved homepage capabilities; the fourth is a card.
 export const CAPABILITIES = [
-  { label: 'UGC and product', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },
-  { label: 'Destination', image: '/My%20Story/Smoky_mountains.jpg', alt: 'A pagoda on a forested mountainside above the clouds', focus: '50% 40%' },
-  { label: 'Experience and lifestyle', image: '/My%20Story/workingfromhoe.jpg', alt: 'Two laptops on a beach table under colourful flags', focus: '50% 30%' },
+  { label: 'Product Storytelling & UGC', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },
+  { label: 'Travel & Destination Content', image: '/My%20Story/Smoky_mountains.jpg', alt: 'A pagoda on a forested mountainside above the clouds', focus: '50% 40%' },
+  { label: 'Lifestyle & Experience Content', image: '/My%20Story/workingfromhoe.jpg', alt: 'Two laptops on a beach table under colourful flags', focus: '50% 30%' },
 ];
 
 export const BRIDGE_IMAGE = {
