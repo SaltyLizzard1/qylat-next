@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Mail } from 'lucide-react';
 import { subscribe } from '../lib/emailSources';
+import Link from 'next/link';
 
 function FooterNewsletter() {
   const [email, setEmail] = useState('');
@@ -94,6 +95,14 @@ export default function Footer() {
               <a href="/faq" className="underline underline-offset-2 hover:text-[#2D1A00]/80 transition-colors">
                 FAQ
               </a>
+              <span className="mx-2">·</span>
+              <Link href="/videos" className="underline underline-offset-2 hover:text-[#2D1A00]/80 transition-colors">
+                Videos
+              </Link>
+              <span className="mx-2">·</span>
+              <Link href="/creative" className="underline underline-offset-2 hover:text-[#2D1A00]/80 transition-colors">
+                Creative work
+              </Link>
             </p>
           </div>
 

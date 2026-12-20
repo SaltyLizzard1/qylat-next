@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'cdn.sanity.io',
       },
+      {
+        // YouTube's own thumbnail, used when a video record has no Sanity thumbnail.
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+        pathname: '/vi/**',
+      },
     ],
   },
   async rewrites() {

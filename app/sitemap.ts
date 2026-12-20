@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getLeapLogPosts } from '@/lib/posts';
+import { getPublishedVideoLibrary } from '@/lib/videos';
 import { SITE_URL } from '@/lib/siteMetadata';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
@@ -30,6 +31,9 @@ const STATIC_PAGES: StaticPage[] = [
   { path: '/privacy', copyDate: '2026-10-10', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', copyDate: '2026-10-10', changeFrequency: 'yearly', priority: 0.3 },
 ];
+
+// Copy date for the /videos and /creative page text. Bump with any copy change.
+const VIDEO_PAGES_COPY_DATE = '2026-12-20';
 
 function pageUrl(path: string): string {
   return path === '/' ? SITE_URL : `${SITE_URL}${path}`;
@@ -65,5 +69,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...pageEntries, ...postEntries];
+  // Video pages enter the sitemap only once real, published records exist.
+  // getPublishedVideoLibrary never returns sample records, so samples can
+  // never be listed here. /creative is listed only when it shows real work.
+  const library = await getPublishedVideoLibrary();
+  const videoEntries: MetadataRoute.Sitemap = [];
+  if (library.videos.length > 0) {
+    const latestVideoEdit = library.videos.reduce((latest, v) => {
+      const t = new Date(v.updatedAt || v.publishedAt || VIDEO_PAGES_COPY_DATE).getTime();
+      return t > latest ? t : latest;
+    }, new Date(VIDEO_PAGES_COPY_DATE).getTime());
+    videoEntries.push({
+      url: pageUrl('/videos'),
+      lastModified: new Date(latestVideoEdit),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    });
+    if (library.videos.some((v) => v.showOnCreative)) {
+      videoEntries.push({
+        url: pageUrl('/creative'),
+        lastModified: new Date(latestVideoEdit),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      });
+    }
+    for (const v of library.videos) {
+      videoEntries.push({
+        url: pageUrl(`/videos/${v.slug}`),
+        lastModified: new Date(v.updatedAt || v.publishedAt || VIDEO_PAGES_COPY_DATE),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
+    }
+  }
+
+  return [...pageEntries, ...postEntries, ...videoEntries];
 }
