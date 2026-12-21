@@ -9,7 +9,7 @@ import {
   CREATIVE_INQUIRY_HREF,
   HERO_IMAGE,
 } from '@/lib/homePrototype';
-import { PROCESS } from '@/lib/creativeOffer';
+import { EXPERIENCE_STATEMENT, PROCESS } from '@/lib/creativeOffer';
 
 // Homepage redesign prototype: four sections between the header and footer.
 // Palette: linen, oat, mushroom, taupe, espresso, with a soft peach to
@@ -78,8 +78,7 @@ function Hero() {
             </Link>
           </div>
           <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
-            Travel creator and video storyteller, based in Chiang Mai. Nearly two decades in enterprise technology
-            before that.
+            Travel creator and video storyteller, based in Chiang Mai. {EXPERIENCE_STATEMENT}.
           </p>
         </div>
 

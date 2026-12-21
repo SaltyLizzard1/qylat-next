@@ -22,11 +22,18 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
    the Make the Leap resource page with the other tools.
 3. **About copy.** Approved paragraph and the line "An analytical mind. An adventurous spirit." are in
    place.
-4. **Capability labels** (homepage-wide, mosaic and showcase): Product Storytelling & UGC, Travel &
-   Destination Content, Lifestyle & Experience Content, Video Editing & Compilation.
+4. **Service categories vs portfolio capabilities.** The four commercial service categories are
+   Product Storytelling & UGC, Travel & Destination Content, Lifestyle & Experience Content and Video
+   Editing & Compilation. They label the homepage mosaic and the /creative services list
+   (`lib/creativeOffer.ts`). Each showcase video keeps its own accurate portfolio capability, which may be
+   more specific: Motorbike licence is Educational and Instructional Content, 4SEAS coworking is
+   Business and Experience Storytelling. Never force a video into a category that does not describe it.
 5. **Make the Leap.** A simple resource landing page organising existing tools (My Story, Leap
    Calculator, What's Stopping You, Find Your Path) and relevant Leap Log articles. No new functionality,
    no rebuilding of existing tools.
+6. **Experience statement.** "Two decades of technology and consulting experience" wherever a
+   professional experience statement appears (`EXPERIENCE_STATEMENT` in `lib/creativeOffer.ts`): the
+   homepage hero and /creative. The approved About paragraph is narrative copy and stays as written.
 
 ## Launch requirements (before merge to production)
 
@@ -35,16 +42,16 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
 - [ ] Individual watch-page links: showcase tiles open `/videos/[slug]`, not `/videos`
 - [ ] Functional hero playback (the play disc currently does nothing)
 - [ ] Updated homepage metadata (title, description, OG image) reflecting the new positioning
-- [ ] New visual identity applied consistently to the remaining public-facing pages (they still use
-      the Cormorant and gold styling under the new header and footer)
+- [ ] New visual identity applied consistently to the remaining public-facing pages. Done for /videos,
+      /videos/[slug] and /creative (2026-12-21). Still old styling: /story, /about, /faq, the tools,
+      Leap Log posts, legal pages and result pages
 - [ ] Make the Leap resource page, then point "Dreaming of making your own leap?" at it (currently
       `/whats-stopping-you`)
 
 ## Open items to resolve before launch
 
-- Wording consistency: the hero credibility line and the Work With Me intro say "nearly two decades";
-  the approved About copy says "Two decades". Pick one.
-- `/creative` service names differ from the four approved capability labels.
+- /about (page copy and meta description) and the legacy homepage components still say "nearly two
+  decades" in narrative copy. Review when /about gets the new identity.
 - Leap Log has no index page now that the feed is off the homepage (post URLs still work).
 - Discover Your Idea form no longer has a homepage placement.
 - Confirm the footer Instagram and Facebook links are the intended brand accounts.

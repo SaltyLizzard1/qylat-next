@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Play } from 'lucide-react';
 
 type Props = {
   youtubeId: string;
@@ -40,8 +39,8 @@ export default function VideoEmbed({
   return (
     <div className={vertical ? 'mx-auto w-full' : undefined} style={vertical ? { maxWidth: 'min(380px, calc(78vh * 9 / 16))' } : undefined}>
       <div
-        className={`relative w-full overflow-hidden rounded-xl shadow-lg ${vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
-        style={{ background: '#2C3340' }}
+        className={`relative w-full overflow-hidden rounded-[1.5rem] ${vertical ? 'aspect-[9/16]' : 'aspect-video'}`}
+        style={{ background: '#E5D9CB', boxShadow: '0 24px 60px -30px rgba(48,43,41,0.45)' }}
       >
         {playing ? (
           <iframe
@@ -67,22 +66,20 @@ export default function VideoEmbed({
               className="object-cover"
               priority={priority}
             />
-            <span className="absolute inset-0 bg-black/15 transition-colors group-hover:bg-black/5" />
+            <span className="absolute inset-0 bg-[#302B29]/10 transition-colors group-hover:bg-transparent" />
             <span
-              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full md:h-20 md:w-20"
-              style={{
-                background: 'linear-gradient(135deg, #8B6914 0%, #E8C84A 35%, #F5E070 55%, #C9A030 75%, #8B6914 100%)',
-                border: '1.5px solid #2D1A00',
-                boxShadow: '0 4px 24px rgba(0,0,0,0.35)',
-              }}
+              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 md:h-20 md:w-20"
+              style={{ background: 'rgba(246,241,235,0.85)', boxShadow: '0 8px 30px rgba(48,43,41,0.25)' }}
             >
-              <Play className="ml-1 h-7 w-7 md:h-9 md:w-9" style={{ color: '#2D1A00', fill: '#2D1A00' }} aria-hidden />
+              <svg className="ml-1 h-6 w-6 md:h-7 md:w-7" viewBox="0 0 12 14" fill="#302B29" aria-hidden>
+                <path d="M0 0l12 7-12 7z" />
+              </svg>
             </span>
           </button>
         )}
       </div>
-      <p className="mt-2 text-right text-sm text-gray-500">
-        <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#8B6914]">
+      <p className="mt-3 text-right text-sm" style={{ color: '#796B63' }}>
+        <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#302B29]">
           Watch on YouTube
         </a>
       </p>

@@ -21,7 +21,7 @@ type StaticPage = {
 
 // noindex routes (welcome, thank-you, the per-user result pages) stay out.
 const STATIC_PAGES: StaticPage[] = [
-  { path: '/', copyDate: '2026-10-07', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/', copyDate: '2026-12-21', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/story', copyDate: '2026-09-01', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/faq', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },
@@ -33,7 +33,7 @@ const STATIC_PAGES: StaticPage[] = [
 ];
 
 // Copy date for the /videos and /creative page text. Bump with any copy change.
-const VIDEO_PAGES_COPY_DATE = '2026-12-20';
+const VIDEO_PAGES_COPY_DATE = '2026-12-21';
 
 function pageUrl(path: string): string {
   return path === '/' ? SITE_URL : `${SITE_URL}${path}`;

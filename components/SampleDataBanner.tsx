@@ -4,7 +4,7 @@
  */
 export default function SampleDataBanner() {
   return (
-    <div role="note" className="px-4 py-3 text-center text-sm font-medium" style={{ background: '#F5E070', color: '#2D1A00' }}>
+    <div role="note" className="px-4 py-3 text-center text-sm font-medium" style={{ background: '#E6C3B1', color: '#302B29' }}>
       Sample records for development and review. These are not real videos or portfolio pieces, and this page is
       hidden from search engines.
     </div>

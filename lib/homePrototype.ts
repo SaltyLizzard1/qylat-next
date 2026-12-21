@@ -45,8 +45,10 @@ export const ABOUT_IMAGE = {
 
 // One showcase that is both the travel journal and the creative portfolio:
 // every video carries travel topics for travellers and a capability label for
-// clients, so nothing is shown twice. Capability labels use the four approved
-// homepage capabilities.
+// clients, so nothing is shown twice. The capability line is each video's own
+// portfolio capability, which can be more specific than the four service
+// categories (lib/creativeOffer.ts). Never force a video into a category that
+// does not describe it.
 export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Phú Quốc: Wait a Year',
@@ -80,14 +82,14 @@ export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Motorbike licence',
     topics: ['Life Abroad', 'Travel Tips'],
-    capability: 'Lifestyle & Experience Content',
+    capability: 'Educational and Instructional Content',
     image: '/My%20Story/mountains.jpg',
     imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
   },
   {
     title: '4SEAS coworking',
     topics: ['Life Abroad'],
-    capability: 'Lifestyle & Experience Content',
+    capability: 'Business and Experience Storytelling',
     image: '/My%20Story/workingfromhoe.jpg',
     imageAlt: 'Two laptops on a beach table under colourful flags',
   },
@@ -95,7 +97,7 @@ export const SHOWCASE: ProtoVideo[] = [
 
 // Capability mosaic for the Work With Me section: the same stills as the
 // showcase, cropped differently, until distinct video stills replace them.
-// Labels are the four approved homepage capabilities; the fourth is a card.
+// Labels are the four service categories; the fourth is a card.
 export const CAPABILITIES = [
   { label: 'Product Storytelling & UGC', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },
   { label: 'Travel & Destination Content', image: '/My%20Story/Smoky_mountains.jpg', alt: 'A pagoda on a forested mountainside above the clouds', focus: '50% 40%' },
