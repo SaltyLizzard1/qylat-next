@@ -21,7 +21,7 @@ type StaticPage = {
 
 // noindex routes (welcome, thank-you, the per-user result pages) stay out.
 const STATIC_PAGES: StaticPage[] = [
-  { path: '/', copyDate: '2026-12-21', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/', copyDate: '2026-12-28', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/story', copyDate: '2026-09-01', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/faq', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },

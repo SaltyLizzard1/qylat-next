@@ -63,7 +63,7 @@ function Hero() {
           </p>
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed" style={{ color: '#5E524C' }}>
             I&apos;m Liz. I film the places I go and the life I&apos;m building abroad, from Chiang Mai and wherever the
-            road goes next. I also make video for brands and businesses that want their story told the same way.
+            road goes next. I also make videos for brands and businesses that want their story told the same way.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/videos" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
