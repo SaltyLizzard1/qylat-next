@@ -1,0 +1,2 @@
+# ocomp.sh W H OUT : photo behind the doorway plus a soft glow around it
+ffmpeg -v error -y -i ../proto/public/Blog/edge-post-hero.jpg -i o/office.png -filter_complex "[0]scale=-1:$2:flags=lanczos,crop=$1:$2:(iw-$1)*0.5:0,scale=iw*.43:-1:flags=lanczos,pad=$1:$2:(ow-iw)/2+$1*0.012:(oh-ih)/2+$2*0.012[b];[b][1]overlay,format=gbrp,split[a][g];[g]curves=all='0/0 0.6/0 1/0.75',gblur=sigma=$(($1/22))[g2];[a][g2]blend=all_mode=screen:all_opacity=0.55" $3
