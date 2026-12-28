@@ -3,34 +3,36 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SHOWCASE, TOPICS, type ProtoTopic } from '@/lib/homePrototype';
+import { youtubeThumbnail } from '@/lib/youtube';
+import { SHOWCASE, TOPICS, type ProtoTopic, type ProtoVideo } from '@/lib/homePrototype';
+import VideoLightbox from './VideoLightbox';
 
 const ESPRESSO = '#302B29';
 const TAUPE = '#796B63';
 
 // Section 2, directly below the hero. One vertical showcase that is both the
 // travel journal and the creative portfolio: travel topics for travellers, a
-// capability line for clients. Prototype tiles link to the shared video
-// library until real records exist.
+// capability line for clients. A video with a YouTube ID plays over the page;
+// the rest link to the video library until they are uploaded.
 export default function LifeInMotion() {
   const [topic, setTopic] = useState<ProtoTopic | 'All'>('All');
+  const [playing, setPlaying] = useState<ProtoVideo | null>(null);
   const shown = topic === 'All' ? SHOWCASE : SHOWCASE.filter((v) => v.topics.includes(topic));
 
   return (
-    <section id="life-in-motion" className="scroll-mt-24 px-5 pb-20 pt-6 sm:px-8 md:pb-28 md:pt-10 lg:px-12" style={{ background: '#F6F1EB' }}>
+    <section id="life-in-motion" className="scroll-mt-24 px-5 pb-12 pt-6 sm:px-8 md:pb-12 md:pt-10 lg:px-12" style={{ background: '#F6F1EB' }}>
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
             <p className="text-xs uppercase tracking-[0.28em]" style={{ color: TAUPE }}>
-              Journal and portfolio
+              Watch
             </p>
             <h2 className="mt-4 font-fraunces text-4xl font-light leading-[1.05] md:text-6xl" style={{ color: ESPRESSO }}>
               Life in <em className="italic">motion</em>
             </h2>
           </div>
           <p className="max-w-md text-[1.05rem] leading-relaxed md:col-span-5 md:col-start-8" style={{ color: TAUPE }}>
-            My videos are my travel journal and my portfolio: the places, the adventures and the everyday details of
-            living abroad, filmed and edited by me.
+            The places, the surprises and the everyday details of living abroad.
           </p>
         </div>
 
@@ -58,11 +60,11 @@ export default function LifeInMotion() {
 
         <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-5">
           {shown.map((v, i) => (
-            <Link key={v.title} href="/videos" className="group block min-w-0">
+            <Tile key={v.title} video={v} onPlay={setPlaying}>
               <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem]" style={{ background: '#E5D9CB' }}>
                 <Image
-                  src={v.image}
-                  alt={v.imageAlt}
+                  src={v.youtubeId ? youtubeThumbnail(v.youtubeId) : v.image!}
+                  alt={v.youtubeId ? '' : v.imageAlt!}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -79,16 +81,13 @@ export default function LifeInMotion() {
                   </svg>
                 </span>
               </div>
-              <p className="mt-3.5 text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: TAUPE }}>
-                {v.topics.join(' · ')}
-              </p>
-              <h3 className="mt-1 font-fraunces text-lg leading-snug" style={{ color: ESPRESSO }}>
+              <h3 className="mt-3.5 font-fraunces text-lg leading-snug" style={{ color: ESPRESSO }}>
                 {v.title}
               </h3>
               <p className="mt-1 text-[0.82rem] leading-snug" style={{ color: TAUPE }}>
                 {v.capability}
               </p>
-            </Link>
+            </Tile>
           ))}
           {shown.length === 0 && (
             <p className="col-span-2 text-[1.05rem] sm:col-span-3 lg:col-span-6" style={{ color: TAUPE }}>
@@ -100,18 +99,37 @@ export default function LifeInMotion() {
         <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-baseline md:justify-between">
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-[1rem]">
             <Link href="/videos" className="font-medium underline underline-offset-[6px]" style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}>
-              Watch the full journal
+              See all videos
             </Link>
             <Link href="/creative" className="underline underline-offset-[6px]" style={{ color: TAUPE, textDecorationColor: 'rgba(121,107,99,0.35)' }}>
-              See the creative portfolio
+              Portfolio for brands
             </Link>
           </div>
           <p className="max-w-sm text-xs leading-relaxed" style={{ color: TAUPE }}>
-            All work shown is independent editorial unless it says otherwise. A business that appears in it did not
-            commission it.
+            Independent work unless labelled. The brands you see did not commission it.
           </p>
         </div>
       </div>
+      {playing?.youtubeId && (
+        <VideoLightbox youtubeId={playing.youtubeId} title={playing.title} onClose={() => setPlaying(null)} />
+      )}
     </section>
+  );
+}
+
+function Tile({ video, onPlay, children }: { video: ProtoVideo; onPlay: (v: ProtoVideo) => void; children: React.ReactNode }) {
+  const className = 'group block min-w-0 text-left';
+  if (!video.youtubeId) {
+    return (
+      <Link href="/videos" className={className}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={() => onPlay(video)} className={`${className} cursor-pointer`}>
+      <span className="sr-only">Play video: </span>
+      {children}
+    </button>
   );
 }

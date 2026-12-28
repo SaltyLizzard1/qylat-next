@@ -1,5 +1,6 @@
 import { sanityClient, urlFor } from './sanity';
 import { SAMPLE_VIDEO_DATA } from './videoFixtures';
+import { youtubeThumbnail } from './youtube';
 
 /**
  * Video library data for /videos, /videos/[slug] and /creative.
@@ -108,10 +109,6 @@ function toTerm(raw: RawTerm): VideoTerm | null {
 
 function toTerms(raw: RawTerm[] | null | undefined): VideoTerm[] {
   return (raw || []).map(toTerm).filter((t): t is VideoTerm => t !== null);
-}
-
-export function youtubeThumbnail(youtubeId: string): string {
-  return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 }
 
 function toVideo(raw: RawVideo): Video | null {

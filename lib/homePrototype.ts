@@ -1,10 +1,9 @@
 /**
  * PROTOTYPE CONTENT for the homepage redesign preview. Not Sanity records.
  *
- * Titles are Liz's real videos, named in the redesign brief. The images are
- * stand-in stills from the site's own photo library: the videos' own
- * thumbnails are not yet in the repository, so each still is provisional and
- * is listed for replacement. Work types are unconfirmed and default to
+ * The six videos Liz chose on 28 December 2026. Titles are drafts for Liz to
+ * approve. A video with a YouTube ID shows its own thumbnail and plays; the
+ * others use stand-in stills from the site's photo library until uploaded. Work types are unconfirmed and default to
  * independent editorial, which can understate but never overstate a
  * relationship with a business.
  *
@@ -20,8 +19,11 @@ export type ProtoVideo = {
   topics: ProtoTopic[];
   /** The creative capability the piece demonstrates, for clients. */
   capability: string;
-  image: string;
-  imageAlt: string;
+  /** A posted Short: the tile shows its own thumbnail and plays it. */
+  youtubeId?: string;
+  /** Stand-in still until the video has a YouTube ID. */
+  image?: string;
+  imageAlt?: string;
   /** CSS object-position for the 9:16 crop of a stand-in still. */
   focus?: string;
 };
@@ -51,7 +53,7 @@ export const ABOUT_IMAGE = {
 // does not describe it.
 export const SHOWCASE: ProtoVideo[] = [
   {
-    title: 'Phú Quốc: Wait a Year',
+    title: 'Phú Quốc: wait a year?',
     topics: ['Destinations'],
     capability: 'Travel & Destination Content',
     image: '/My%20Story/happy.jpg',
@@ -59,44 +61,42 @@ export const SHOWCASE: ProtoVideo[] = [
     focus: '30% 50%',
   },
   {
-    title: 'Face cream in Thailand',
-    topics: ['Travel Tips'],
+    title: 'Buying face cream? Read the box',
+    topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Product Storytelling & UGC',
-    image: '/FB_Pic.jpg',
-    imageAlt: 'Liz smiling at a table',
+    youtubeId: 'CMg0hWSIBqg',
   },
   {
-    title: 'Adventure Saturday: Ziplining',
+    title: 'Scared of heights, on a zipline',
     topics: ['Adventures'],
     capability: 'Lifestyle & Experience Content',
     image: '/My%20Story/Taiwan_Gorge.jpg',
     imageAlt: 'A forested river gorge seen from above',
   },
   {
-    title: 'Phú Quốc cable car',
-    topics: ['Destinations'],
-    capability: 'Travel & Destination Content',
+    title: 'Shopping Thailand like it’s Costco',
+    topics: ['Life Abroad'],
+    capability: 'Product Storytelling & UGC',
+    youtubeId: 'uekVNSSlQRc',
+  },
+  {
+    title: 'Scooter in Phú Quốc? Take a Grab',
+    topics: ['Destinations', 'Travel Tips'],
+    capability: 'Product Storytelling & UGC',
     image: '/My%20Story/Smoky_mountains.jpg',
     imageAlt: 'A pagoda on a forested mountainside above the clouds',
   },
   {
-    title: 'Motorbike licence',
+    title: 'A Thai motorbike licence from scratch',
     topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Educational and Instructional Content',
     image: '/My%20Story/mountains.jpg',
     imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
   },
-  {
-    title: '4SEAS coworking',
-    topics: ['Life Abroad'],
-    capability: 'Business and Experience Storytelling',
-    image: '/My%20Story/workingfromhoe.jpg',
-    imageAlt: 'Two laptops on a beach table under colourful flags',
-  },
 ];
 
-// Capability mosaic for the Work With Me section: the same stills as the
-// showcase, cropped differently, until distinct video stills replace them.
+// Capability mosaic for the Work With Me section: stand-in stills until
+// distinct video stills replace them.
 // Labels are the four service categories; the fourth is a card.
 export const CAPABILITIES = [
   { label: 'Product Storytelling & UGC', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },

@@ -31,9 +31,13 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
 5. **Make the Leap.** A simple resource landing page organising existing tools (My Story, Leap
    Calculator, What's Stopping You, Find Your Path) and relevant Leap Log articles. No new functionality,
    no rebuilding of existing tools.
-6. **Experience statement.** "Two decades of technology and consulting experience" wherever a
+6. **Experience statement.** "Over two decades of technology and consulting experience" (Liz, 2026-12-28) wherever a
    professional experience statement appears (`EXPERIENCE_STATEMENT` in `lib/creativeOffer.ts`): the
    homepage hero and /creative. The approved About paragraph is narrative copy and stays as written.
+
+7. **Two audiences, one page** (Liz, 2026-12-28). Visitors come to watch videos and clients come to hire. The
+   headline "Life beyond the familiar" stays; the line under it says what Liz makes. The showcase is the six
+   videos Liz chose; their titles are drafts until Liz approves them.
 
 ## Launch requirements (before merge to production)
 
@@ -50,8 +54,6 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
 
 ## Open items to resolve before launch
 
-- /about (page copy and meta description) and the legacy homepage components still say "nearly two
-  decades" in narrative copy. Review when /about gets the new identity.
 - Leap Log has no index page now that the feed is off the homepage (post URLs still work).
 - Discover Your Idea form no longer has a homepage placement.
 - Confirm the footer Instagram and Facebook links are the intended brand accounts.

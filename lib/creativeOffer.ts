@@ -17,4 +17,4 @@ export const SERVICES = [
 export const PROCESS = ['Brief', 'Plan', 'Film', 'Edit', 'Deliver'];
 
 /** The approved professional experience statement. Use it verbatim. */
-export const EXPERIENCE_STATEMENT = 'Two decades of technology and consulting experience';
+export const EXPERIENCE_STATEMENT = 'Over two decades of technology and consulting experience';

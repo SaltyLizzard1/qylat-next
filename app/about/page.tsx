@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/siteMetadata';
 export const metadata: Metadata = pageMetadata({
   title: 'About Liz | Quit Your Life and Travel',
   description:
-    'I spent nearly two decades in corporate tech, then quit and bought a one-way ticket to Thailand. I write from Chiang Mai, where I run QYLAT and IdeaToPlan.',
+    'I spent over two decades in corporate tech, then quit and bought a one-way ticket to Thailand. I write from Chiang Mai, where I run QYLAT and IdeaToPlan.',
   path: '/about',
 });
 

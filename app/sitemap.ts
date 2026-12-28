@@ -23,7 +23,7 @@ type StaticPage = {
 const STATIC_PAGES: StaticPage[] = [
   { path: '/', copyDate: '2026-12-28', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/story', copyDate: '2026-09-01', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/about', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/about', copyDate: '2026-12-28', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/faq', copyDate: '2026-08-12', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/assessment', copyDate: '2026-10-07', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/whats-stopping-you', copyDate: '2026-08-21', changeFrequency: 'monthly', priority: 0.7 },

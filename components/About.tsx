@@ -25,7 +25,7 @@ export default function About() {
             problem, and both backgrounds show up in everything I build.
           </p>
           <p>
-            I spent nearly two decades in corporate tech solving problems under pressure and
+            I spent over two decades in corporate tech solving problems under pressure and
             untangling systems. Then I quit
             and bought a one-way ticket to Thailand. Life had other plans. Six years later I
             went back again anyway, this time with a business I built before I left.

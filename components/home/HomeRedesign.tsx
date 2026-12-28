@@ -52,9 +52,8 @@ function Hero() {
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7 lg:col-span-6">
-          <Eyebrow>Travel · Life abroad · Visual stories</Eyebrow>
           <h1
-            className="mt-6 font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5rem] short:mt-4 short:text-[3.9rem]"
+            className="font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5rem] short:text-[4.4rem]"
             style={{ color: ESPRESSO }}
           >
             Life beyond the <em className="italic">familiar.</em>
@@ -63,23 +62,22 @@ function Hero() {
             Real experiences. Endless curiosity.
           </p>
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed short:mt-4 short:max-w-lg short:text-base" style={{ color: '#5E524C' }}>
-            I&apos;m Liz. I film the places I go and the life I&apos;m building abroad, from Chiang Mai and wherever the
-            road goes next. I also make videos for brands and businesses that want their story told the same way.
+            I&apos;m Liz. I make short videos about life abroad, and I make them for brands too.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 short:mt-5">
-            <Link href="/videos" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
-              Watch the journal
+          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4 short:mt-7">
+            <Link href="#life-in-motion" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
+              Watch the videos
             </Link>
             <Link
               href="/creative"
-              className="text-[0.95rem] font-medium underline underline-offset-[6px]"
-              style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}
+              className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-colors hover:bg-white/40"
+              style={{ color: ESPRESSO, boxShadow: 'inset 0 0 0 1.5px rgba(48,43,41,0.55)' }}
             >
               Work with me
             </Link>
           </div>
           <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed short:mt-5 short:max-w-lg short:pt-4" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
-            Travel creator and video storyteller, based in Chiang Mai. {EXPERIENCE_STATEMENT}.
+            Based in Chiang Mai. {EXPERIENCE_STATEMENT}.
           </p>
         </div>
 
@@ -128,7 +126,7 @@ function AboutLiz() {
             Hi, I&apos;m Liz.
           </h2>
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Two decades in technology, a one-way ticket to Thailand and an endless curiosity about the world. Today, I
+            Over two decades in technology, a one-way ticket to Thailand and an endless curiosity about the world. Today, I
             bring an engineer&apos;s mind and an adventurous spirit to visual storytelling.
           </p>
 
@@ -138,11 +136,7 @@ function AboutLiz() {
             <span className="min-w-0 text-right italic">An adventurous spirit.</span>
           </p>
 
-          <p className="mt-9 font-caveat text-3xl" style={{ color: TAUPE }}>
-            Liz
-          </p>
-
-          <div className="mt-6 flex flex-col gap-3 text-[0.95rem] sm:flex-row sm:gap-8">
+          <div className="mt-9 flex flex-col gap-3 text-[0.95rem] sm:flex-row sm:gap-8">
             <Link href="/about" className="font-medium underline underline-offset-[6px]" style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}>
               More about me
             </Link>
@@ -161,7 +155,7 @@ function AboutLiz() {
    and usage terms live on the Work With Me page. */
 function CreativeWork() {
   return (
-    <section className="px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: `linear-gradient(180deg, #EFE7EE 0%, ${LINEN} 30%, #F3E6DD 100%)` }}>
+    <section id="work-with-me" className="scroll-mt-20 px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: `linear-gradient(180deg, #EFE7EE 0%, ${LINEN} 30%, #F3E6DD 100%)` }}>
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -171,7 +165,7 @@ function CreativeWork() {
             </h2>
           </div>
           <p className="max-w-xs text-[1rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Original short-form videos for brands, destinations and businesses.
+            Short-form videos for brands, products and places.
           </p>
         </div>
 
@@ -236,7 +230,7 @@ function CreativeWork() {
               Have a project in mind?
             </p>
             <p className="mt-2 text-[0.95rem]" style={{ color: '#5E524C' }}>
-              I reply personally, by email.
+              Write to <a href={`mailto:${CREATIVE_EMAIL}`} className="underline underline-offset-2">{CREATIVE_EMAIL}</a>. I reply personally.
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 sm:items-end">
@@ -244,13 +238,10 @@ function CreativeWork() {
               Start a project
             </a>
             <Link href="/creative" className="text-sm underline underline-offset-4" style={{ color: TAUPE }}>
-              Services, packages and portfolio
+              See services and portfolio
             </Link>
           </div>
         </div>
-        <p className="mt-4 text-center text-xs" style={{ color: TAUPE }}>
-          Or write to <a href={`mailto:${CREATIVE_EMAIL}`} className="underline underline-offset-2">{CREATIVE_EMAIL}</a>
-        </p>
       </div>
     </section>
   );
