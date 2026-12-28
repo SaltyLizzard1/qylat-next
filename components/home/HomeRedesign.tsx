@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import HeroArch from './HeroArch';
+import HeroReel from './HeroReel';
 import LifeInMotion from './LifeInMotion';
 import {
   ABOUT_IMAGE,
@@ -8,7 +8,6 @@ import {
   CAPABILITIES,
   CREATIVE_EMAIL,
   CREATIVE_INQUIRY_HREF,
-  HERO_IMAGE,
 } from '@/lib/homePrototype';
 import { EXPERIENCE_STATEMENT, PROCESS } from '@/lib/creativeOffer';
 
@@ -23,7 +22,6 @@ const ESPRESSO = '#302B29';
 // Arch frames: a true semicircle on top, soft corners below. The vertical
 // radius is a share of the height (half the width over the height), so the
 // browser never scales the bottom corners away.
-const ARCH_9_16 = '50% 50% 2rem 2rem / 28.125% 28.125% 2rem 2rem';
 const ARCH_3_4 = '50% 50% 2rem 2rem / 37.5% 37.5% 2rem 2rem';
 const SUNSET = 'linear-gradient(135deg, #E6C3B1 0%, #F6F1EB 52%, #D9CEDF 100%)';
 
@@ -40,60 +38,60 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* Section 1: hero. The sunset wash sits behind the whole opening, not as a
-   separate banner, and fades into linen where the journal begins. */
+/* Section 1: hero. Positioning first, then the intro reel in the signature
+   arch. The sunset wash sits behind the opening and fades into linen where
+   the work begins. */
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-5 pb-14 pt-10 sm:px-8 md:pb-14 md:pt-10 lg:px-12 short:pb-10 short:pt-6" style={{ background: SUNSET }}>
+    <section className="relative overflow-hidden px-5 pb-12 pt-8 sm:px-8 md:pb-16 md:pt-10 lg:px-12 short:pb-10 short:pt-6" style={{ background: SUNSET }}>
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
         style={{ background: `linear-gradient(to bottom, rgba(246,241,235,0) 0%, ${LINEN} 100%)` }}
         aria-hidden
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-7 lg:col-span-6">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-center md:gap-14">
+        <div className="min-w-0 md:flex-[1.6]">
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em]" style={{ color: TAUPE }}>
+            Life beyond the familiar · Chiang Mai
+          </p>
           <h1
-            className="font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5rem] short:text-[4.4rem]"
+            className="mt-4 font-fraunces text-[2.5rem] font-normal leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.6rem] short:text-[3.9rem]"
             style={{ color: ESPRESSO }}
           >
-            Life beyond the <em className="italic">familiar.</em>
+            Short videos that show how your product fits <em className="italic">real life.</em>
           </h1>
-          <p className="mt-6 font-fraunces text-2xl italic font-light short:mt-4 short:text-xl" style={{ color: TAUPE }}>
-            Real experiences. Endless curiosity.
+          <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed md:text-lg" style={{ color: '#5E524C' }}>
+            I&apos;m Liz. I film UGC, destination and how-to videos for brands, products and places, from Chiang Mai and
+            across Southeast Asia.
           </p>
-          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed short:mt-4 short:max-w-lg short:text-base" style={{ color: '#5E524C' }}>
-            I&apos;m Liz. I make short videos about life abroad, and I make them for brands too.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4 short:mt-7">
-            <Link href="#life-in-motion" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
-              Watch the videos
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="#work" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
+              See the work
             </Link>
             <Link
               href="/creative"
               className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-colors hover:bg-white/40"
-              style={{ color: ESPRESSO, boxShadow: 'inset 0 0 0 1.5px rgba(48,43,41,0.55)' }}
+              style={{ color: ESPRESSO, boxShadow: 'inset 0 0 0 1.5px #302B29' }}
             >
-              Work with me
+              Start a project
             </Link>
           </div>
-          <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed short:mt-5 short:max-w-lg short:pt-4" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
-            Based in Chiang Mai. {EXPERIENCE_STATEMENT}.
+          <p
+            className="mt-9 flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm leading-relaxed short:mt-6"
+            style={{ color: '#5E524C', borderColor: 'rgba(121,107,99,0.25)' }}
+          >
+            <span>{EXPERIENCE_STATEMENT}</span>
+            <span>
+              <strong className="font-semibold" style={{ color: ESPRESSO }}>
+                9:16
+              </strong>{' '}
+              made for Reels, TikTok and Shorts
+            </span>
           </p>
         </div>
 
-        {/* Vertical 9:16 film in a soft arch: the shape of the work itself. Its
-            width follows the window height, so the whole arch fits below the
-            header (5rem) with room to breathe. */}
-        <div className="relative md:col-span-5 lg:col-span-6">
-          <div className="relative mx-auto w-full max-w-[270px] md:max-w-[clamp(220px,calc((100svh-9.5rem)*0.5625),360px)]">
-            <div className="absolute -right-4 top-5 h-full w-full" style={{ background: 'rgba(217,206,223,0.55)', borderRadius: ARCH_9_16 }} aria-hidden />
-            <div
-              className="relative aspect-[9/16] w-full overflow-hidden"
-              style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)', borderRadius: ARCH_9_16 }}
-            >
-              <HeroArch label={HERO_IMAGE.alt} />
-            </div>
-          </div>
+        <div className="md:flex-1">
+          <HeroReel />
         </div>
       </div>
     </section>

@@ -13,8 +13,28 @@
 
 export type ProtoTopic = 'Destinations' | 'Life Abroad' | 'Adventures' | 'Travel Tips';
 
+/** Service categories, for the homepage filters (the four on /creative, with How-to for educational work). */
+export type ProtoCategory = 'ugc' | 'travel' | 'life' | 'edu';
+
+export const CATEGORIES: { id: ProtoCategory; label: string; short: string }[] = [
+  { id: 'ugc', label: 'Product & UGC', short: 'Product & UGC' },
+  { id: 'travel', label: 'Travel & Destination', short: 'Travel' },
+  { id: 'life', label: 'Lifestyle & Experience', short: 'Lifestyle' },
+  { id: 'edu', label: 'How-to', short: 'How-to' },
+];
+
+/**
+ * The 30-second intro reel for the hero ("Meet Liz in 30 seconds"). Not filmed
+ * yet. Until it has a YouTube ID the hero shows a still and no play button.
+ */
+export const INTRO_REEL_YOUTUBE_ID: string | undefined = undefined;
+
 export type ProtoVideo = {
   title: string;
+  /** Filter category on the homepage. */
+  category: ProtoCategory;
+  /** Short format label on the tile, such as Product or How-to. */
+  format: string;
   /** Travel topics, for the journal tabs. */
   topics: ProtoTopic[];
   /** The creative capability the piece demonstrates, for clients. */
@@ -54,6 +74,8 @@ export const ABOUT_IMAGE = {
 export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Phú Quốc: wait a year?',
+    category: 'travel',
+    format: 'Destination',
     topics: ['Destinations'],
     capability: 'Travel & Destination Content',
     image: '/My%20Story/happy.jpg',
@@ -62,12 +84,16 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'Buying face cream? Read the box',
+    category: 'ugc',
+    format: 'Product',
     topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Product Storytelling & UGC',
     youtubeId: 'CMg0hWSIBqg',
   },
   {
     title: 'Scared of heights, on a zipline',
+    category: 'life',
+    format: 'Experience',
     topics: ['Adventures'],
     capability: 'Lifestyle & Experience Content',
     image: '/My%20Story/Taiwan_Gorge.jpg',
@@ -75,12 +101,16 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'Shopping Thailand like it’s Costco',
+    category: 'ugc',
+    format: 'Product',
     topics: ['Life Abroad'],
     capability: 'Product Storytelling & UGC',
     youtubeId: 'uekVNSSlQRc',
   },
   {
     title: 'Scooter in Phú Quốc? Take a Grab',
+    category: 'ugc',
+    format: 'App',
     topics: ['Destinations', 'Travel Tips'],
     capability: 'Product Storytelling & UGC',
     image: '/My%20Story/Smoky_mountains.jpg',
@@ -88,6 +118,8 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'A Thai motorbike licence from scratch',
+    category: 'edu',
+    format: 'How-to',
     topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Educational and Instructional Content',
     image: '/My%20Story/mountains.jpg',

@@ -135,9 +135,9 @@ Cormorant Garamond and Cinzel (display accent) both load via `next/font/google` 
 
 ## Component conventions
 
-- Header nav order: My Story, What's Stopping You, Leap Calculator, Discover Your Idea, Idea To Plan,
-  Work With Me, Leap Log, Videos. Creative services is reached from /videos, every watch page and the
-  footer, not the header
+- Header (homepage redesign, direction C, Dec 2026): arch mark and QYLAT wordmark, then Work
+  (/#work), Watch (/videos), About (/about) and one dark "Work with me" button (/creative). The arch mark
+  is the brand signature; reuse the ArchMark component rather than redrawing it
 - Interactive components are `'use client'`
 - Email capture goes through `subscribe()` in `lib/emailSources.ts`, which posts to `/api/subscribe`.
   Nothing posts to Kit any more. Every form is a source in that file's registry and maps to a purpose;

@@ -10,14 +10,24 @@ import { usePathname } from 'next/navigation';
 // 768px, since four short links need far less room than the old eight
 // pills) and the menu button covers everything narrower.
 //
-// Explore and Watch both use the shared video library for now: Explore
-// opens the topic picker on the homepage, Watch opens the full library.
+// Work jumps to the homepage's selected work, Watch opens the full video
+// library, and Work with me (the hiring path) is the one dark button.
 const NAV = [
-  { label: 'Explore', href: '/#life-in-motion' },
+  { label: 'Work', href: '/#work' },
   { label: 'Watch', href: '/videos' },
   { label: 'About', href: '/about' },
-  { label: 'Work With Me', href: '/creative' },
 ];
+const CTA = { label: 'Work with me', href: '/creative' };
+
+/** The signature arch, as a small mark beside the wordmark. */
+function ArchMark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={(size * 28) / 22} viewBox="0 0 22 28" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M1.5 27V11a9.5 9.5 0 0 1 19 0v16" />
+      <path d="M6.5 27V12a4.5 4.5 0 0 1 9 0v15" />
+    </svg>
+  );
+}
 
 const ESPRESSO = '#302B29';
 const TAUPE = '#796B63';
@@ -32,13 +42,9 @@ export default function Header() {
       style={{ background: 'rgba(246,241,235,0.88)', boxShadow: '0 1px 0 rgba(121,107,99,0.12)' }}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 md:h-20 lg:px-12">
-        <Link href="/" aria-label="QYLAT home" className="group flex flex-col leading-none">
-          <span className="font-fraunces text-[1.65rem] font-medium tracking-[0.22em]" style={{ color: ESPRESSO }}>
-            QYLAT
-          </span>
-          <span className="mt-1 text-[0.58rem] uppercase tracking-[0.32em]" style={{ color: TAUPE }}>
-            Quit Your Life and Travel
-          </span>
+        <Link href="/" aria-label="QYLAT, Quit Your Life and Travel: home" className="flex items-center gap-3 leading-none" style={{ color: ESPRESSO }}>
+          <ArchMark />
+          <span className="font-fraunces text-[1.45rem] font-medium tracking-[0.2em]">QYLAT</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
@@ -56,6 +62,14 @@ export default function Header() {
               </Link>
             );
           })}
+          <Link
+            href={CTA.href}
+            className="rounded-full px-5 py-3 font-inter text-[0.92rem] font-medium transition-opacity hover:opacity-90"
+            style={{ background: ESPRESSO, color: '#F6F1EB' }}
+            aria-current={CTA.href === pathname ? 'page' : undefined}
+          >
+            {CTA.label}
+          </Link>
         </nav>
 
         <button
@@ -81,7 +95,7 @@ export default function Header() {
       {open && (
         <nav aria-label="Primary" className="px-5 pb-8 pt-2 sm:px-8 md:hidden" style={{ background: '#F6F1EB' }}>
           <ul className="flex flex-col">
-            {NAV.map((item) => (
+            {[...NAV, CTA].map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}

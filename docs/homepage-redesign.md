@@ -38,6 +38,15 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
 7. **Two audiences, one page** (Liz, 2026-12-28). Visitors come to watch videos and clients come to hire. The
    headline "Life beyond the familiar" stays; the line under it says what Liz makes. The showcase is the six
    videos Liz chose; their titles are drafts until Liz approves them.
+8. **Direction C, "Blend"** (Liz, 2026-12-28; supersedes the headline in 7). Chosen from three mockups on
+   the design board "QYLAT homepage: two directions" (A confident modern, B warm editorial, C blend):
+   A's structure and fit, B's colours. Hero: eyebrow "Life beyond the familiar · Chiang Mai", Fraunces
+   headline "Short videos that show how your product fits *real life.*", two buttons, the experience
+   statement. The intro reel ("Meet Liz in 30 seconds", not filmed yet) sits in the signature arch frame;
+   until it has a YouTube ID the frame shows a still with no play button. The arch is also a small mark
+   beside the wordmark, for reuse on reel thumbnails and end cards. Showcase "Selected work": filters by
+   service category (only categories with videos appear), a format label on each tile. The 3D arch film
+   (HeroArch, blender/) is kept in the repo, unused on the homepage.
 
 ## Launch requirements (before merge to production)
 
