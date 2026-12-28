@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 const TITLE = 'Creative Video Services | Quit Your Life and Travel';
 const DESCRIPTION =
-  'Original short-form video for brands and businesses: product storytelling and UGC, travel and destination content, lifestyle and experience content, and video editing and compilation from your footage.';
+  'Original short-form videos for brands and businesses: product storytelling and UGC, travel and destination content, lifestyle and experience content, and video editing and compilation from your footage.';
 
 const CONTACT_EMAIL = 'liz@quityourlifeandtravel.com';
 const INQUIRY_SUBJECT = 'Creative services inquiry';
@@ -83,7 +83,7 @@ export default async function CreativePage() {
               Creative video <em className="italic">services</em>
             </h1>
             <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed md:text-lg" style={{ color: BODY }}>
-              I make original short-form video for brands, destinations and businesses. Browse the work by type, then
+              I make original short-form videos for brands, destinations and businesses. Browse the work by type, then
               tell me what you want to make.
             </p>
             <p className="mt-6 max-w-2xl border-t pt-5 text-sm" style={{ color: TAUPE, borderColor: HAIRLINE }}>

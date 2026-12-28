@@ -33,7 +33,7 @@ const STATIC_PAGES: StaticPage[] = [
 ];
 
 // Copy date for the /videos and /creative page text. Bump with any copy change.
-const VIDEO_PAGES_COPY_DATE = '2026-12-21';
+const VIDEO_PAGES_COPY_DATE = '2026-12-28';
 
 function pageUrl(path: string): string {
   return path === '/' ? SITE_URL : `${SITE_URL}${path}`;

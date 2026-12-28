@@ -185,7 +185,7 @@ function CreativeWork() {
             </h2>
           </div>
           <p className="max-w-xs text-[1rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Original short-form video for brands, destinations and businesses.
+            Original short-form videos for brands, destinations and businesses.
           </p>
         </div>
 
