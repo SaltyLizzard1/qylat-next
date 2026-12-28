@@ -1,9 +1,10 @@
 /**
  * PROTOTYPE CONTENT for the homepage redesign preview. Not Sanity records.
  *
- * The six videos Liz chose on 28 December 2026. Titles are drafts for Liz to
- * approve. A video with a YouTube ID shows its own thumbnail and plays; the
- * others use stand-in stills from the site's photo library until uploaded. Work types are unconfirmed and default to
+ * The six videos Liz chose on 28 December 2026, all posted as Shorts on her
+ * channel (LIT - Liz in Thailand, @lizinthailand); Liz chose to use the
+ * versions on YouTube now. Titles are drafts for Liz to approve. A video with a
+ * YouTube ID shows its own thumbnail and plays; image is only a fallback. Work types are unconfirmed and default to
  * independent editorial, which can understate but never overstate a
  * relationship with a business.
  *
@@ -74,6 +75,7 @@ export const ABOUT_IMAGE = {
 export const SHOWCASE: ProtoVideo[] = [
   {
     title: 'Phú Quốc: wait a year?',
+    youtubeId: 'LV2hVlTqBbw',
     category: 'travel',
     format: 'Destination',
     topics: ['Destinations'],
@@ -92,6 +94,7 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'Scared of heights, on a zipline',
+    youtubeId: 'JntkxkjoG_U',
     category: 'life',
     format: 'Experience',
     topics: ['Adventures'],
@@ -109,6 +112,7 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'Scooter in Phú Quốc? Take a Grab',
+    youtubeId: 'mYod8Cu2llc',
     category: 'ugc',
     format: 'App',
     topics: ['Destinations', 'Travel Tips'],
@@ -118,6 +122,7 @@ export const SHOWCASE: ProtoVideo[] = [
   },
   {
     title: 'A Thai motorbike licence from scratch',
+    youtubeId: '-NLo8scJHd0',
     category: 'edu',
     format: 'How-to',
     topics: ['Life Abroad', 'Travel Tips'],
