@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import HeroArch from './HeroArch';
 import LifeInMotion from './LifeInMotion';
 import {
   ABOUT_IMAGE,
@@ -82,7 +83,7 @@ function Hero() {
           </p>
         </div>
 
-        {/* Vertical 9:16 still in a soft arch: the shape of the work itself. */}
+        {/* Vertical 9:16 film in a soft arch: the shape of the work itself. */}
         <div className="relative md:col-span-5 lg:col-span-6">
           <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:ml-auto md:mr-4 lg:mr-16 lg:max-w-[360px]">
             <div className="absolute -right-4 top-10 h-full w-full" style={{ background: 'rgba(217,206,223,0.55)', borderRadius: ARCH_9_16 }} aria-hidden />
@@ -90,24 +91,7 @@ function Hero() {
               className="relative aspect-[9/16] w-full overflow-hidden"
               style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)', borderRadius: ARCH_9_16 }}
             >
-              <Image
-                src={HERO_IMAGE.src}
-                alt={HERO_IMAGE.alt}
-                fill
-                priority
-                sizes="(max-width: 768px) 300px, 360px"
-                className="object-cover"
-                style={{ objectPosition: HERO_IMAGE.focus }}
-              />
-              <span
-                className="absolute bottom-5 left-5 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-sm"
-                style={{ background: 'rgba(246,241,235,0.78)' }}
-                aria-hidden
-              >
-                <svg width="12" height="14" viewBox="0 0 12 14" fill={ESPRESSO}>
-                  <path d="M0 0l12 7-12 7z" />
-                </svg>
-              </span>
+              <HeroArch label={HERO_IMAGE.alt} />
             </div>
           </div>
         </div>
