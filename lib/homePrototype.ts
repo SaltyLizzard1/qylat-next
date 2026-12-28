@@ -1,18 +1,14 @@
 /**
  * PROTOTYPE CONTENT for the homepage redesign preview. Not Sanity records.
  *
- * The six videos Liz chose on 28 December 2026, all posted as Shorts on her
- * channel (LIT - Liz in Thailand, @lizinthailand); Liz chose to use the
- * versions on YouTube now. Titles are drafts for Liz to approve. A video with a
- * YouTube ID shows its own thumbnail and plays; image is only a fallback. Work types are unconfirmed and default to
+ * The homepage's selected work points at the real video records in
+ * data/videos.ts by slug; this file only says how the homepage files them. Work types are unconfirmed and default to
  * independent editorial, which can understate but never overstate a
  * relationship with a business.
  *
  * Once the real video records exist in Sanity, these sections read from
  * lib/videos.ts instead and this file is deleted.
  */
-
-export type ProtoTopic = 'Destinations' | 'Life Abroad' | 'Adventures' | 'Travel Tips';
 
 /** Service categories, for the homepage filters (the four on /creative, with How-to for educational work). */
 export type ProtoCategory = 'ugc' | 'travel' | 'life' | 'edu';
@@ -30,26 +26,18 @@ export const CATEGORIES: { id: ProtoCategory; label: string; short: string }[] =
  */
 export const INTRO_REEL_YOUTUBE_ID: string | undefined = undefined;
 
+/**
+ * A homepage tile: which video record it shows (data/videos.ts, by slug) and
+ * how the homepage files it. The title, YouTube ID, summary and capability
+ * come from the record, so they are written once.
+ */
 export type ProtoVideo = {
-  title: string;
+  slug: string;
   /** Filter category on the homepage. */
   category: ProtoCategory;
   /** Short format label on the tile, such as Product or How-to. */
   format: string;
-  /** Travel topics, for the journal tabs. */
-  topics: ProtoTopic[];
-  /** The creative capability the piece demonstrates, for clients. */
-  capability: string;
-  /** A posted Short: the tile shows its own thumbnail and plays it. */
-  youtubeId?: string;
-  /** Stand-in still until the video has a YouTube ID. */
-  image?: string;
-  imageAlt?: string;
-  /** CSS object-position for the 9:16 crop of a stand-in still. */
-  focus?: string;
 };
-
-export const TOPICS: ProtoTopic[] = ['Destinations', 'Life Abroad', 'Adventures', 'Travel Tips'];
 
 // Hero still, shown in a 9:16 frame. The source is square, so the crop is
 // tuned to keep Liz in frame. Provisional until a vertical reel still exists.
@@ -66,70 +54,14 @@ export const ABOUT_IMAGE = {
   height: 3056,
 };
 
-// One showcase that is both the travel journal and the creative portfolio:
-// every video carries travel topics for travellers and a capability label for
-// clients, so nothing is shown twice. The capability line is each video's own
-// portfolio capability, which can be more specific than the four service
-// categories (lib/creativeOffer.ts). Never force a video into a category that
-// does not describe it.
+// Selected work on the homepage: the six videos Liz chose, in this order.
 export const SHOWCASE: ProtoVideo[] = [
-  {
-    title: 'Phú Quốc: wait a year?',
-    youtubeId: 'LV2hVlTqBbw',
-    category: 'travel',
-    format: 'Destination',
-    topics: ['Destinations'],
-    capability: 'Travel & Destination Content',
-    image: '/My%20Story/happy.jpg',
-    imageAlt: 'Liz smiling on a sea cliff in a pink cap',
-    focus: '30% 50%',
-  },
-  {
-    title: 'Buying face cream? Read the box',
-    category: 'ugc',
-    format: 'Product',
-    topics: ['Life Abroad', 'Travel Tips'],
-    capability: 'Product Storytelling & UGC',
-    youtubeId: 'CMg0hWSIBqg',
-  },
-  {
-    title: 'Scared of heights, on a zipline',
-    youtubeId: 'JntkxkjoG_U',
-    category: 'life',
-    format: 'Experience',
-    topics: ['Adventures'],
-    capability: 'Lifestyle & Experience Content',
-    image: '/My%20Story/Taiwan_Gorge.jpg',
-    imageAlt: 'A forested river gorge seen from above',
-  },
-  {
-    title: 'Shopping Thailand like it’s Costco',
-    category: 'ugc',
-    format: 'Product',
-    topics: ['Life Abroad'],
-    capability: 'Product Storytelling & UGC',
-    youtubeId: 'uekVNSSlQRc',
-  },
-  {
-    title: 'Scooter in Phú Quốc? Take a Grab',
-    youtubeId: 'mYod8Cu2llc',
-    category: 'ugc',
-    format: 'App',
-    topics: ['Destinations', 'Travel Tips'],
-    capability: 'Product Storytelling & UGC',
-    image: '/My%20Story/Smoky_mountains.jpg',
-    imageAlt: 'A pagoda on a forested mountainside above the clouds',
-  },
-  {
-    title: 'A Thai motorbike licence from scratch',
-    youtubeId: '-NLo8scJHd0',
-    category: 'edu',
-    format: 'How-to',
-    topics: ['Life Abroad', 'Travel Tips'],
-    capability: 'Educational and Instructional Content',
-    image: '/My%20Story/mountains.jpg',
-    imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
-  },
+  { slug: 'phu-quoc-watch-before-you-book', category: 'travel', format: 'Destination' },
+  { slug: 'thailand-face-cream-read-the-box', category: 'ugc', format: 'Product' },
+  { slug: 'chiang-mai-zipline-scared-of-heights', category: 'life', format: 'Experience' },
+  { slug: 'thailand-shopping-like-costco', category: 'ugc', format: 'Product' },
+  { slug: 'phu-quoc-scooter-or-grab', category: 'ugc', format: 'App' },
+  { slug: 'thai-motorbike-licence-from-scratch', category: 'edu', format: 'How-to' },
 ];
 
 // Capability mosaic for the Work With Me section: stand-in stills until

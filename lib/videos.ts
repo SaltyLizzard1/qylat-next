@@ -1,5 +1,6 @@
 import { sanityClient, urlFor } from './sanity';
 import { SAMPLE_VIDEO_DATA } from './videoFixtures';
+import { VIDEO_CAPABILITIES, VIDEO_RECORDS, VIDEO_TOPICS } from '../data/videos';
 import { youtubeThumbnail } from './youtube';
 
 /**
@@ -9,6 +10,10 @@ import { youtubeThumbnail } from './youtube';
  * (videoTopic) and /creative shows records with `showOnCreative` grouped by
  * `capabilities` (creativeCapability). Field names match the Studio schema in
  * the QYLAT repo, studio/schemas/video.ts.
+ *
+ * Real records also live in code (data/videos.ts) until they move into
+ * Sanity. They are merged in on every deployment; a Sanity record with the
+ * same slug wins, and Sanity's terms win over code terms with the same slug.
  *
  * Sample records (lib/videoFixtures.ts) exist for development only. They are
  * used in exactly two cases, and never on the production deployment:
@@ -159,6 +164,22 @@ function normalise(raw: RawLibrary, isSample: boolean): VideoLibrary {
 
 const EMPTY: RawLibrary = { videos: [], topics: [], capabilities: [] };
 
+const CODE_RECORDS: RawLibrary = { videos: VIDEO_RECORDS, topics: VIDEO_TOPICS, capabilities: VIDEO_CAPABILITIES };
+
+function bySlug<T extends { slug?: string } | null>(first: T[], second: T[]): T[] {
+  const seen = new Set(first.map((x) => x?.slug).filter(Boolean));
+  return [...first, ...second.filter((x) => x?.slug && !seen.has(x.slug))];
+}
+
+/** Sanity content first, then code records whose slug Sanity does not have. */
+function withCodeRecords(raw: RawLibrary): RawLibrary {
+  return {
+    videos: bySlug(raw.videos || [], CODE_RECORDS.videos || []),
+    topics: bySlug(raw.topics || [], CODE_RECORDS.topics || []),
+    capabilities: bySlug(raw.capabilities || [], CODE_RECORDS.capabilities || []),
+  };
+}
+
 /** True only on a Vercel production deployment. Samples never appear there. */
 function isVercelProduction(): boolean {
   return process.env.VERCEL_ENV === 'production';
@@ -178,7 +199,7 @@ export async function getPublishedVideoLibrary(): Promise<VideoLibrary> {
   // Same failure policy as lib/posts.ts: a Sanity error throws, so a build
   // fails loudly and an ISR revalidation keeps serving the last good page.
   const raw: RawLibrary = await sanityClient.fetch(LIBRARY_QUERY, {}, { next: { revalidate: 3600 } });
-  return normalise(raw || EMPTY, false);
+  return normalise(withCodeRecords(raw || EMPTY), false);
 }
 
 /** What the pages render: real content, or samples on a preview with none yet. */

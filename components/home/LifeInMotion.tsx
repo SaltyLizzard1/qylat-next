@@ -4,8 +4,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { youtubeThumbnail } from '@/lib/youtube';
-import { CATEGORIES, SHOWCASE, type ProtoCategory, type ProtoVideo } from '@/lib/homePrototype';
-import VideoLightbox from './VideoLightbox';
+import { CATEGORIES, SHOWCASE, type ProtoCategory } from '@/lib/homePrototype';
+import { VIDEO_RECORDS } from '../../data/videos';
 
 const ESPRESSO = '#302B29';
 const TAUPE = '#796B63';
@@ -14,15 +14,21 @@ const LINEN = '#F6F1EB';
 // Section 2, directly below the hero: Selected work. One set of vertical
 // videos that serves travellers and brands alike, filtered by the kind of
 // work a brand is looking for. Only categories that have videos get a filter,
-// so the row grows as work is added. A video with a YouTube ID plays over
-// the page; the rest link to the video library until they are uploaded.
+// so the row grows as work is added. Each tile is a real link to the
+// video's own watch page, so every video has an address to send a brand.
+const ITEMS = SHOWCASE.flatMap((tile) => {
+  const record = VIDEO_RECORDS.find((r) => r.slug === tile.slug);
+  return record
+    ? [{ ...tile, title: record.title, youtubeId: record.youtubeId, capability: record.capabilities[0]?.title ?? '' }]
+    : [];
+});
+
 export default function LifeInMotion() {
   const [category, setCategory] = useState<ProtoCategory | 'all'>('all');
-  const [playing, setPlaying] = useState<ProtoVideo | null>(null);
-  const shown = category === 'all' ? SHOWCASE : SHOWCASE.filter((v) => v.category === category);
+  const shown = category === 'all' ? ITEMS : ITEMS.filter((v) => v.category === category);
   const filters = [
-    { id: 'all' as const, label: 'All', short: 'All', count: SHOWCASE.length },
-    ...CATEGORIES.map((c) => ({ ...c, count: SHOWCASE.filter((v) => v.category === c.id).length })).filter((c) => c.count > 0),
+    { id: 'all' as const, label: 'All', short: 'All', count: ITEMS.length },
+    ...CATEGORIES.map((c) => ({ ...c, count: ITEMS.filter((v) => v.category === c.id).length })).filter((c) => c.count > 0),
   ];
 
   return (
@@ -60,15 +66,14 @@ export default function LifeInMotion() {
 
         <div className="mt-8 grid grid-cols-2 items-start gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-x-[18px]">
           {shown.map((v, i) => (
-            <Tile key={v.title} video={v} onPlay={setPlaying}>
+            <Link key={v.slug} href={`/videos/${v.slug}`} className="group block min-w-0">
               <div className="relative aspect-[9/16] overflow-hidden rounded-2xl md:rounded-[18px]" style={{ background: '#E5D9CB' }}>
                 <Image
-                  src={v.youtubeId ? youtubeThumbnail(v.youtubeId) : v.image!}
-                  alt={v.youtubeId ? '' : v.imageAlt!}
+                  src={youtubeThumbnail(v.youtubeId)}
+                  alt=""
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-                  style={v.focus ? { objectPosition: v.focus } : undefined}
                   priority={i < 2}
                 />
                 <span
@@ -77,17 +82,15 @@ export default function LifeInMotion() {
                 >
                   {v.format}
                 </span>
-                {v.youtubeId && (
-                  <span
-                    className="absolute bottom-2.5 left-2.5 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm"
-                    style={{ background: 'rgba(246,241,235,0.8)' }}
-                    aria-hidden
-                  >
-                    <svg width="11" height="13" viewBox="0 0 12 14" fill={ESPRESSO}>
-                      <path d="M0 0l12 7-12 7z" />
-                    </svg>
-                  </span>
-                )}
+                <span
+                  className="absolute bottom-2.5 left-2.5 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm"
+                  style={{ background: 'rgba(246,241,235,0.8)' }}
+                  aria-hidden
+                >
+                  <svg width="11" height="13" viewBox="0 0 12 14" fill={ESPRESSO}>
+                    <path d="M0 0l12 7-12 7z" />
+                  </svg>
+                </span>
               </div>
               <h3 className="mt-3 text-[0.95rem] font-semibold leading-snug" style={{ color: ESPRESSO }}>
                 {v.title}
@@ -95,7 +98,7 @@ export default function LifeInMotion() {
               <p className="mt-1 hidden text-[0.8rem] leading-snug sm:block" style={{ color: TAUPE }}>
                 {v.capability}
               </p>
-            </Tile>
+            </Link>
           ))}
         </div>
 
@@ -113,26 +116,6 @@ export default function LifeInMotion() {
           </p>
         </div>
       </div>
-      {playing?.youtubeId && (
-        <VideoLightbox youtubeId={playing.youtubeId} title={playing.title} onClose={() => setPlaying(null)} />
-      )}
     </section>
-  );
-}
-
-function Tile({ video, onPlay, children }: { video: ProtoVideo; onPlay: (v: ProtoVideo) => void; children: React.ReactNode }) {
-  const className = 'group block min-w-0 text-left';
-  if (!video.youtubeId) {
-    return (
-      <Link href="/videos" className={className}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <button type="button" onClick={() => onPlay(video)} className={`${className} cursor-pointer`}>
-      <span className="sr-only">Play video: </span>
-      {children}
-    </button>
   );
 }

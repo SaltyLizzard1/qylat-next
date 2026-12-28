@@ -48,11 +48,22 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
    service category (only categories with videos appear), a format label on each tile. The 3D arch film
    (HeroArch, blender/) is kept in the repo, unused on the homepage.
 
+9. **Real video records in code** (Liz, 2026-12-28: "get the videos in and referenced"). The six videos are
+   real records in `data/videos.ts`, using the public Shorts on her channel (@lizinthailand) and the draft
+   titles, summaries, topics and capabilities from her doc "Living Portfolio: first six video records".
+   `lib/videos.ts` merges them with Sanity (Sanity wins on the same slug), so they have watch pages, appear
+   on /videos and /creative, and the homepage tiles link to them. No Sanity write: moving a record to
+   Sanity later is a copy. Service categories (homepage filters) stay separate from each video's own
+   capability (zipline: Narrative video editing).
+
 ## Launch requirements (before merge to production)
 
 - [ ] Actual video stills for the hero, the six showcase tiles and the three capability tiles, each
       distinct between journal and creative sections
-- [ ] Individual watch-page links: showcase tiles open `/videos/[slug]`, not `/videos`
+- [x] Individual watch-page links: showcase tiles open `/videos/[slug]` (2026-12-28)
+- [ ] Clearance for each of the six videos (Liz's doc): music, people in frame, King Kong Smile, the Makro
+      line. A video that is not cleared gets `showOnCreative: false` in `data/videos.ts` before merge
+- [ ] Liz approves the six titles and summaries in `data/videos.ts`
 - [ ] Functional hero playback (the play disc currently does nothing)
 - [ ] Updated homepage metadata (title, description, OG image) reflecting the new positioning
 - [ ] New visual identity applied consistently to the remaining public-facing pages. Done for /videos,
