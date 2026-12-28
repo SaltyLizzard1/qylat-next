@@ -22,7 +22,7 @@
 const term = (title: string, slug: string, description: string | null = null) => ({ title, slug, description });
 
 export const VIDEO_TOPICS = [
-  term('Phu Quoc', 'phu-quoc', 'Vietnam’s island, before you book and once you are there.'),
+  term('Phu Quoc', 'phu-quoc', "Vietnam's island, before you book and once you are there."),
   term('Chiang Mai adventures', 'chiang-mai-adventures', 'Things to do around Chiang Mai, tried and rated.'),
   term('Living in Thailand', 'living-in-thailand', 'The everyday details of building a life here.'),
   term('Shopping in Thailand', 'shopping-in-thailand', null),
@@ -84,7 +84,7 @@ export const VIDEO_RECORDS = [
   }),
   record({
     slug: 'chiang-mai-zipline-scared-of-heights',
-    title: 'Scared of heights? Here’s what a zipline in Chiang Mai is really like',
+    title: "Scared of heights? Here's what a zipline in Chiang Mai is really like",
     youtubeId: 'JntkxkjoG_U',
     summary: 'For anyone who wants to try a zipline but freezes at heights: a short, funny story from the line-up to the ride.',
     topic: 'chiang-mai-adventures',
@@ -92,7 +92,7 @@ export const VIDEO_RECORDS = [
   }),
   record({
     slug: 'thailand-shopping-like-costco',
-    title: 'Shopping in Thailand like it’s Costco',
+    title: "Shopping in Thailand like it's Costco",
     youtubeId: 'uekVNSSlQRc',
     summary: 'Where to stock up in Thailand when you miss bulk shopping back home, and what you get for your money.',
     topic: 'shopping-in-thailand',
@@ -103,7 +103,7 @@ export const VIDEO_RECORDS = [
     slug: 'phu-quoc-scooter-or-grab',
     title: 'Renting a scooter in Phu Quoc? Read the roads first',
     youtubeId: 'mYod8Cu2llc',
-    summary: 'A first-person ride on Phu Quoc’s rough roads, and why booking a Grab can be the easier way to get around.',
+    summary: "A first-person ride on Phu Quoc's rough roads, and why booking a Grab can be the easier way to get around.",
     topic: 'phu-quoc',
     capability: 'ugc-product-storytelling',
   }),

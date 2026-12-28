@@ -52,7 +52,7 @@ function Hero() {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-center md:gap-14">
         <div className="min-w-0 md:flex-[1.6]">
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em]" style={{ color: TAUPE }}>
-            Life beyond the familiar · Chiang Mai
+            Chiang Mai, Thailand
           </p>
           <h1
             className="mt-4 font-fraunces text-[2.5rem] font-normal leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.6rem] short:text-[3.9rem]"
@@ -124,14 +124,9 @@ function AboutLiz() {
             Hi, I&apos;m Liz.
           </h2>
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Over two decades in technology, a one-way ticket to Thailand and an endless curiosity about the world. Today, I
-            bring an engineer&apos;s mind and an adventurous spirit to visual storytelling.
-          </p>
-
-          <p className="mt-9 flex max-w-md items-center gap-4 font-fraunces text-lg leading-snug md:text-xl" style={{ color: ESPRESSO }}>
-            <span className="min-w-0">An analytical mind.</span>
-            <span className="h-px min-w-6 flex-1" style={{ background: 'linear-gradient(90deg, #E6C3B1, #D9CEDF)' }} aria-hidden />
-            <span className="min-w-0 text-right italic">An adventurous spirit.</span>
+            I spent over two decades in technology before I bought a one-way ticket to Thailand. I still think like an
+            engineer, so every video answers the question a viewer actually has, like what&apos;s really in that face cream
+            or whether to rent the scooter.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 text-[0.95rem] sm:flex-row sm:gap-8">
@@ -163,7 +158,7 @@ function CreativeWork() {
             </h2>
           </div>
           <p className="max-w-xs text-[1rem] leading-relaxed" style={{ color: '#5E524C' }}>
-            Short-form videos for brands, products and places.
+            You get finished vertical videos, ready to post on Reels, TikTok and Shorts.
           </p>
         </div>
 
