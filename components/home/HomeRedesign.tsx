@@ -43,7 +43,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
    the work begins. */
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-5 pb-12 pt-8 sm:px-8 md:pb-16 md:pt-10 lg:px-12 short:pb-10 short:pt-6" style={{ background: SUNSET }}>
+    <section className="relative overflow-hidden px-5 pb-8 pt-8 sm:px-8 md:pb-10 md:pt-10 lg:px-12 short:pb-8 short:pt-6" style={{ background: SUNSET }}>
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
         style={{ background: `linear-gradient(to bottom, rgba(246,241,235,0) 0%, ${LINEN} 100%)` }}
@@ -98,13 +98,13 @@ function Hero() {
   );
 }
 
-/* Section 3: about. The bridge between the journal and the work: a short
+/* Section 4, last: about. Who is behind the work, closing the page: a short
    then-and-now, told mostly by two photographs. */
 function AboutLiz() {
   return (
-    <section className="overflow-hidden px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: `linear-gradient(180deg, ${LINEN} 0%, #EFE7EE 100%)` }}>
+    <section className="overflow-hidden px-5 py-12 sm:px-8 md:py-16 lg:px-12" style={{ background: 'linear-gradient(180deg, #F3E6DD 0%, #EFE7EE 100%)' }}>
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-12 md:gap-10">
-        <div className="relative mx-auto w-full max-w-[340px] pb-14 pr-14 md:col-span-5 md:max-w-none md:pb-20 md:pr-20">
+        <div className="relative mx-auto w-full max-w-[340px] pb-12 pr-12 md:col-span-5 md:max-w-[380px] md:pb-14 md:pr-14">
           <div className="relative aspect-[3/4] overflow-hidden" style={{ background: OAT, borderRadius: ARCH_3_4 }}>
             <Image src={ABOUT_IMAGE.src} alt={ABOUT_IMAGE.alt} fill sizes="(max-width: 768px) 280px, 30vw" className="object-cover" />
           </div>
@@ -148,12 +148,12 @@ function AboutLiz() {
   );
 }
 
-/* Section 4: creative work. Shown, not explained: a capability mosaic, a
+/* Section 3: creative work. Shown, not explained: a capability mosaic, a
    five-step sequence and one clear way to start. Services in full, packages
    and usage terms live on the Work With Me page. */
 function CreativeWork() {
   return (
-    <section id="work-with-me" className="scroll-mt-20 px-5 py-20 sm:px-8 md:py-28 lg:px-12" style={{ background: `linear-gradient(180deg, #EFE7EE 0%, ${LINEN} 30%, #F3E6DD 100%)` }}>
+    <section id="work-with-me" className="scroll-mt-20 px-5 py-12 sm:px-8 md:py-16 lg:px-12" style={{ background: `linear-gradient(180deg, ${LINEN} 0%, #F3E6DD 100%)` }}>
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -168,9 +168,9 @@ function CreativeWork() {
         </div>
 
         {/* Mobile: a swipeable strip. Desktop: a staggered row. */}
-        <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+        <div className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {CAPABILITIES.map((c, i) => (
-            <Link key={c.label} href="/creative" className={`group block w-[68%] flex-none snap-start md:w-auto ${i % 2 === 1 ? 'md:mt-12' : ''}`}>
+            <Link key={c.label} href="/creative" className={`group block w-[68%] flex-none snap-start md:w-auto ${i % 2 === 1 ? 'md:mt-8' : ''}`}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]" style={{ background: OAT }}>
                 <Image
                   src={c.image}
@@ -188,7 +188,7 @@ function CreativeWork() {
           ))}
           <Link
             href="/creative"
-            className="group flex w-[68%] flex-none snap-start flex-col justify-between rounded-[1.5rem] p-7 md:mt-12 md:aspect-[4/5] md:w-auto"
+            className="group flex w-[68%] flex-none snap-start flex-col justify-between rounded-[1.5rem] p-7 md:mt-8 md:aspect-[4/5] md:w-auto"
             style={{ background: 'linear-gradient(160deg, #E6C3B1 0%, #EFE2DA 45%, #D9CEDF 100%)' }}
           >
             <p className="font-fraunces text-[1.7rem] font-light leading-tight" style={{ color: ESPRESSO }}>
@@ -200,7 +200,7 @@ function CreativeWork() {
           </Link>
         </div>
 
-        <div className="mt-16 md:mt-20">
+        <div className="mt-10 md:mt-12">
           <p className="text-center text-[0.68rem] uppercase tracking-[0.24em]" style={{ color: TAUPE }}>
             How a project runs
           </p>
@@ -222,7 +222,7 @@ function CreativeWork() {
           </ol>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 rounded-[2rem] px-7 py-9 sm:flex-row sm:items-center sm:justify-between md:mt-20 md:px-12 md:py-10" style={{ background: 'rgba(246,241,235,0.75)' }}>
+        <div className="mt-10 flex flex-col gap-6 rounded-[2rem] px-7 py-8 sm:flex-row sm:items-center sm:justify-between md:mt-12 md:px-12 md:py-9" style={{ background: 'rgba(246,241,235,0.75)' }}>
           <div>
             <p className="font-fraunces text-2xl md:text-3xl" style={{ color: ESPRESSO }}>
               Have a project in mind?
@@ -250,8 +250,8 @@ export default function HomeRedesign() {
     <main className="font-inter" style={{ background: LINEN }}>
       <Hero />
       <LifeInMotion />
-      <AboutLiz />
       <CreativeWork />
+      <AboutLiz />
     </main>
   );
 }

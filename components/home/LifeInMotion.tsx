@@ -33,7 +33,7 @@ export default function LifeInMotion() {
   ];
 
   return (
-    <section id="work" className="scroll-mt-24 px-5 pb-16 pt-8 sm:px-8 md:pb-20 md:pt-12 lg:px-12" style={{ background: LINEN }}>
+    <section id="work" className="scroll-mt-24 px-5 pb-10 pt-4 sm:px-8 md:pb-12 md:pt-6 lg:px-12" style={{ background: LINEN }}>
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <h2 className="font-fraunces text-[2rem] font-normal leading-tight tracking-[-0.02em] md:text-[2.6rem]" style={{ color: ESPRESSO }}>
@@ -107,7 +107,7 @@ export default function LifeInMotion() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between">
+        <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-baseline md:justify-between">
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.95rem]">
             <Link href="/videos" className="font-medium underline underline-offset-[6px]" style={{ color: ESPRESSO, textDecorationColor: 'rgba(48,43,41,0.35)' }}>
               See all videos

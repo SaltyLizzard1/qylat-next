@@ -56,6 +56,10 @@ Status: design approved 2026-12-20. No further homepage redesign is planned.
    Sanity later is a copy. Service categories (homepage filters) stay separate from each video's own
    capability (zipline: Narrative video editing).
 
+10. **Layout tightened, About last** (Liz, 2026-12-28). Section order: Hero, Selected work, Work With Me,
+    About Liz. Less space between and inside sections. Videos play in place in their own tile on the
+    homepage, /videos and /creative, never in a new page or pop-up; titles still link to watch pages.
+
 ## Launch requirements (before merge to production)
 
 - [ ] Actual video stills for the hero, the six showcase tiles and the three capability tiles, each
