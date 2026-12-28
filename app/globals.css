@@ -1,4 +1,7 @@
 @import "tailwindcss";
+
+/* Laptop-height windows: the homepage hero tightens so it fits one screen. */
+@custom-variant short (@media (min-width: 768px) and (max-height: 760px));
 @custom-variant hover (&:hover);
 
 @theme {

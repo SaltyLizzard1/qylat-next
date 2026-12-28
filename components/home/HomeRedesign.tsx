@@ -44,7 +44,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
    separate banner, and fades into linen where the journal begins. */
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-5 pb-14 pt-12 sm:px-8 md:pb-20 md:pt-16 lg:px-12" style={{ background: SUNSET }}>
+    <section className="relative overflow-hidden px-5 pb-14 pt-10 sm:px-8 md:pb-14 md:pt-10 lg:px-12 short:pb-10 short:pt-6" style={{ background: SUNSET }}>
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
         style={{ background: `linear-gradient(to bottom, rgba(246,241,235,0) 0%, ${LINEN} 100%)` }}
@@ -54,19 +54,19 @@ function Hero() {
         <div className="md:col-span-7 lg:col-span-6">
           <Eyebrow>Travel · Life abroad · Visual stories</Eyebrow>
           <h1
-            className="mt-6 font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5.4rem]"
+            className="mt-6 font-fraunces text-[3.1rem] font-light leading-[0.98] tracking-[-0.01em] sm:text-6xl lg:text-[5rem] short:mt-4 short:text-[3.9rem]"
             style={{ color: ESPRESSO }}
           >
             Life beyond the <em className="italic">familiar.</em>
           </h1>
-          <p className="mt-6 font-fraunces text-2xl italic font-light" style={{ color: TAUPE }}>
+          <p className="mt-6 font-fraunces text-2xl italic font-light short:mt-4 short:text-xl" style={{ color: TAUPE }}>
             Real experiences. Endless curiosity.
           </p>
-          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed" style={{ color: '#5E524C' }}>
+          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed short:mt-4 short:max-w-lg short:text-base" style={{ color: '#5E524C' }}>
             I&apos;m Liz. I film the places I go and the life I&apos;m building abroad, from Chiang Mai and wherever the
             road goes next. I also make videos for brands and businesses that want their story told the same way.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 short:mt-5">
             <Link href="/videos" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
               Watch the journal
             </Link>
@@ -78,15 +78,17 @@ function Hero() {
               Work with me
             </Link>
           </div>
-          <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
+          <p className="mt-10 max-w-md border-t pt-5 text-sm leading-relaxed short:mt-5 short:max-w-lg short:pt-4" style={{ color: TAUPE, borderColor: 'rgba(121,107,99,0.22)' }}>
             Travel creator and video storyteller, based in Chiang Mai. {EXPERIENCE_STATEMENT}.
           </p>
         </div>
 
-        {/* Vertical 9:16 film in a soft arch: the shape of the work itself. */}
+        {/* Vertical 9:16 film in a soft arch: the shape of the work itself. Its
+            width follows the window height, so the whole arch fits below the
+            header (5rem) with room to breathe. */}
         <div className="relative md:col-span-5 lg:col-span-6">
-          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:ml-auto md:mr-4 lg:mr-16 lg:max-w-[360px]">
-            <div className="absolute -right-4 top-10 h-full w-full" style={{ background: 'rgba(217,206,223,0.55)', borderRadius: ARCH_9_16 }} aria-hidden />
+          <div className="relative mx-auto w-full max-w-[270px] md:max-w-[clamp(220px,calc((100svh-9.5rem)*0.5625),360px)]">
+            <div className="absolute -right-4 top-5 h-full w-full" style={{ background: 'rgba(217,206,223,0.55)', borderRadius: ARCH_9_16 }} aria-hidden />
             <div
               className="relative aspect-[9/16] w-full overflow-hidden"
               style={{ background: OAT, boxShadow: '0 0 0 1px rgba(48,43,41,0.12)', borderRadius: ARCH_9_16 }}

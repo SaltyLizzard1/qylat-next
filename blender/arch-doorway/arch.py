@@ -6,22 +6,47 @@ def lin(h):
     return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene; C=bpy.context.collection
-def plaster(name,col,col2):
+def nodes(name,rough):
     m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links
-    b=next(x for x in n if x.type=='BSDF_PRINCIPLED'); b.inputs['Roughness'].default_value=.95
-    tc=n.new('ShaderNodeTexCoord')
-    big=n.new('ShaderNodeTexNoise'); big.inputs['Scale'].default_value=1.6; big.inputs['Detail'].default_value=5
-    ramp=n.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position=.35; ramp.color_ramp.elements[1].position=.65
-    ramp.color_ramp.elements[0].color=lin(col); ramp.color_ramp.elements[1].color=lin(col2)
-    fine=n.new('ShaderNodeTexNoise'); fine.inputs['Scale'].default_value=9; fine.inputs['Detail'].default_value=9
-    bump=n.new('ShaderNodeBump'); bump.inputs['Strength'].default_value=.35; bump.inputs['Distance'].default_value=.05
-    for t in (big,fine): l.new(tc.outputs['Object'],t.inputs['Vector'])
-    l.new(big.outputs[0],ramp.inputs[0]); l.new(ramp.outputs[0],b.inputs['Base Color'])
-    l.new(fine.outputs[0],bump.inputs['Height']); l.new(bump.outputs[0],b.inputs['Normal'])
-    return m
-wallm=plaster('Linen plaster','#F6F1EB','#EADFD2'); trim=plaster('Oat plaster','#E5D9CB','#DCCDBC')
+    b=next(x for x in n if x.type=='BSDF_PRINCIPLED'); b.inputs['Roughness'].default_value=rough
+    return m,n,l,b,n.new('ShaderNodeTexCoord')
+def noise(n,l,tc,scale,detail,stretch=(1,1,1),rough=.55):
+    mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=stretch
+    t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=scale; t.inputs['Detail'].default_value=detail; t.inputs['Roughness'].default_value=rough
+    l.new(tc.outputs['Object'],mp.inputs[0]); l.new(mp.outputs[0],t.inputs['Vector']); return t
+def limewash():
+    """Hand-trowelled limewash: cloudy colour, long shallow trowel marks, fine grain."""
+    m,n,l,b,tc=nodes('Limewash',.92)
+    ramp=n.new('ShaderNodeValToRGB'); e=ramp.color_ramp.elements
+    e[0].position=.3; e[0].color=lin('#E6D3BE'); e[1].position=.68; e[1].color=lin('#F8EEDF')
+    l.new(noise(n,l,tc,1.3,9,(1,1.5,1),.68).outputs[0],ramp.inputs[0]); l.new(ramp.outputs[0],b.inputs['Base Color'])
+    prev=None
+    for t,st,d in ((noise(n,l,tc,2.2,3,(1,2.4,1)),.5,.05),(noise(n,l,tc,11,6,(1,2,1),.6),.3,.012),(noise(n,l,tc,90,4),.22,.003)):
+        bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=st; bp.inputs['Distance'].default_value=d
+        l.new(t.outputs[0],bp.inputs['Height'])
+        if prev: l.new(prev.outputs[0],bp.inputs['Normal'])
+        prev=bp
+    l.new(prev.outputs[0],b.inputs['Normal']); return m
+def stone():
+    """Honed limestone slabs with thin joints and a slight sheen."""
+    m,n,l,b,tc=nodes('Limestone',.42)
+    br=n.new('ShaderNodeTexBrick'); br.offset=.5
+    for k,v in (('Scale',1),('Brick Width',.95),('Row Height',.62),('Mortar Size',.006),('Mortar Smooth',.3)): br.inputs[k].default_value=v
+    br.inputs['Color1'].default_value=lin('#DCC8AF'); br.inputs['Color2'].default_value=lin('#CFB99F'); br.inputs['Mortar'].default_value=lin('#A39282')
+    l.new(tc.outputs['Object'],br.inputs['Vector'])
+    ns=noise(n,l,tc,5,10,(1,1,1),.7); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='SOFT_LIGHT'; mx.inputs[0].default_value=.7
+    l.new(br.outputs[0],mx.inputs[6]); l.new(ns.outputs[0],mx.inputs[7]); l.new(mx.outputs[2],b.inputs['Base Color'])
+    bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.25; bp.inputs['Distance'].default_value=.01; bp.invert=True
+    l.new(br.outputs[1],bp.inputs['Height']); l.new(bp.outputs[0],b.inputs['Normal']); return m
+wallm=limewash(); floorm=stone()
 R,SP=.8,1.7
-def arch(r,base=0): return [(-r,base),(-r,SP)]+[(-r*math.cos(math.pi*i/64),SP+r*math.sin(math.pi*i/64)) for i in range(1,64)]+[(r,SP),(r,base)]
+def arch(r,base=0): return [(-r,base),(-r,SP)]+[(-r*math.cos(math.pi*i/128),SP+r*math.sin(math.pi*i/128)) for i in range(1,64)]+[(r,SP),(r,base)]
+def hand(pts):
+    n=len(pts)-1
+    return [(x+.0035*math.sin(i/n*11)+.0015*math.sin(i/n*29+1),z+.003*math.sin(i/n*17+2)) for i,(x,z) in enumerate(pts)]
+def edge(r):
+    side=[(-r,-.5+ (SP+.5)*k/24) for k in range(24)]; top=[(-r*math.cos(math.pi*i/128),SP+r*math.sin(math.pi*i/128)) for i in range(129)]
+    return hand(side+top+[(r,z) for _,z in reversed(side)])
 def slab(name,loops,y0,y1,mat,bev=.035):
     cu=bpy.data.curves.new(name,'CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'
     cu.extrude=(y1-y0)/2-bev; cu.bevel_depth=bev; cu.bevel_resolution=4; cu.offset=-bev
@@ -31,21 +56,18 @@ def slab(name,loops,y0,y1,mat,bev=.035):
         sp.use_cyclic_u=True
     o=bpy.data.objects.new(name,cu); o.rotation_euler=(math.pi/2,0,0); o.location=(0,(y0+y1)/2,0)
     cu.materials.append(mat); C.objects.link(o); return o
-slab('Wall',[[(-7,-1),(7,-1),(7,8),(-7,8)],arch(R,-.5)],0,.55,wallm)
-# raised surround: one arch-shaped band around the opening
-band=arch(R+.2,-.5)+list(reversed(arch(R+.002,-.5)))
-slab('Surround',[band],-.09,.05,trim,.025)
-bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-5.725,-.25)); f=bpy.context.object; f.name='Floor'; f.scale=(14,12.55,.5); f.data.materials.append(trim)
+slab('Wall',[[(-7,-1),(7,-1),(7,8),(-7,8)],edge(R)],0,.24,wallm,.012)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-5.88,-.25)); f=bpy.context.object; f.name='Floor'; f.scale=(14,12.24,.5); bpy.ops.object.transform_apply(scale=True); f.data.materials.append(floorm)
 # light: low peach sun from the left, lavender fill from the sky
 def aim(o,p):
     from mathutils import Vector
     o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
-sd=bpy.data.lights.new('Peach sun','SUN'); sd.energy=2.75; sd.color=lin('#FFE6D2')[:3]; sd.angle=math.radians(.7)
+sd=bpy.data.lights.new('Peach sun','SUN'); sd.energy=6.2; sd.color=lin('#FFDFC0')[:3]; sd.angle=math.radians(.7)
 sun=bpy.data.objects.new('Peach sun',sd); C.objects.link(sun)
 for frame,loc in ((1,(-6,-4.2,5.2)),(120,(-4.4,-4.6,5.4))):
     sun.location=loc; aim(sun,(0,0,1)); sun.keyframe_insert('rotation_euler',frame=frame)
 w=bpy.data.worlds.new('Lavender'); S.world=w; w.use_nodes=True
-bg=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); bg.inputs[0].default_value=lin('#CFC2DC'); bg.inputs[1].default_value=.55
+bg=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); bg.inputs[0].default_value=lin('#DDD4E2'); bg.inputs[1].default_value=.5
 # palm shadow: fronds held off camera, between the sun and the wall
 from mathutils import Vector
 leaf=bpy.data.materials.new('Frond')
@@ -74,7 +96,7 @@ for i in range(1,121):
 S.frame_start,S.frame_end=1,120; S.render.fps=30
 S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=spp; S.cycles.use_denoising=True; S.cycles.max_bounces=4
 S.render.film_transparent=True; S.render.use_motion_blur=False; S.render.use_persistent_data=True
-S.view_settings.view_transform='Standard'
+S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.55
 S.render.resolution_x,S.render.resolution_y,S.render.resolution_percentage=W,H,100
 S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA'
 if len(sys.argv)>6: bpy.ops.wm.save_as_mainfile(filepath=sys.argv[6])
