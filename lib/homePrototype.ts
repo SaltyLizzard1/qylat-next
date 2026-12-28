@@ -2,8 +2,8 @@
  * PROTOTYPE CONTENT for the homepage redesign preview. Not Sanity records.
  *
  * The six videos Liz chose on 28 December 2026. Titles are drafts for Liz to
- * approve. A video with a YouTube ID shows its own thumbnail and plays; the
- * others use stand-in stills from the site's photo library until uploaded. Work types are unconfirmed and default to
+ * approve. Each tile shows a frame from its own video and plays the posted
+ * Short. Work types are unconfirmed and default to
  * independent editorial, which can understate but never overstate a
  * relationship with a business.
  *
@@ -19,13 +19,11 @@ export type ProtoVideo = {
   topics: ProtoTopic[];
   /** The creative capability the piece demonstrates, for clients. */
   capability: string;
-  /** A posted Short: the tile shows its own thumbnail and plays it. */
-  youtubeId?: string;
-  /** Stand-in still until the video has a YouTube ID. */
-  image?: string;
-  imageAlt?: string;
-  /** CSS object-position for the 9:16 crop of a stand-in still. */
-  focus?: string;
+  /** The posted Short, on Liz's YouTube channel. */
+  youtubeId: string;
+  /** A 9:16 frame from the same video. */
+  image: string;
+  imageAlt: string;
 };
 
 export const TOPICS: ProtoTopic[] = ['Destinations', 'Life Abroad', 'Adventures', 'Travel Tips'];
@@ -56,51 +54,58 @@ export const SHOWCASE: ProtoVideo[] = [
     title: 'Phú Quốc: wait a year?',
     topics: ['Destinations'],
     capability: 'Travel & Destination Content',
-    image: '/My%20Story/happy.jpg',
-    imageAlt: 'Liz smiling on a sea cliff in a pink cap',
-    focus: '30% 50%',
+    youtubeId: 'LV2hVlTqBbw',
+    image: '/images/stills/phu-quoc-wait.jpg',
+    imageAlt: 'Liz in a pink cap under palm trees, holding up one finger',
   },
   {
-    title: 'Buying face cream? Read the box',
+    title: 'Buying face cream in Thailand',
     topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Product Storytelling & UGC',
     youtubeId: 'CMg0hWSIBqg',
+    image: '/images/stills/face-cream-look.jpg',
+    imageAlt: 'Liz with a towel around her hair, eyes closed and smiling',
   },
   {
     title: 'Scared of heights, on a zipline',
     topics: ['Adventures'],
     capability: 'Lifestyle & Experience Content',
-    image: '/My%20Story/Taiwan_Gorge.jpg',
-    imageAlt: 'A forested river gorge seen from above',
+    youtubeId: 'JntkxkjoG_U',
+    image: '/images/stills/zipline.jpg',
+    imageAlt: 'Liz on a zipline with her arms spread above a green forest',
   },
   {
     title: 'Shopping Thailand like it’s Costco',
     topics: ['Life Abroad'],
     capability: 'Product Storytelling & UGC',
     youtubeId: 'uekVNSSlQRc',
+    image: '/images/stills/makro.jpg',
+    imageAlt: 'The red front of a Makro store under a blue sky',
   },
   {
-    title: 'Scooter in Phú Quốc? Take a Grab',
+    title: 'Renting a scooter in Phú Quốc? Skip it',
     topics: ['Destinations', 'Travel Tips'],
     capability: 'Product Storytelling & UGC',
-    image: '/My%20Story/Smoky_mountains.jpg',
-    imageAlt: 'A pagoda on a forested mountainside above the clouds',
+    youtubeId: 'mYod8Cu2llc',
+    image: '/images/stills/phu-quoc-scooter.jpg',
+    imageAlt: 'A deeply rutted mud road seen from a scooter',
   },
   {
     title: 'A Thai motorbike licence from scratch',
     topics: ['Life Abroad', 'Travel Tips'],
     capability: 'Educational and Instructional Content',
-    image: '/My%20Story/mountains.jpg',
-    imageAlt: 'Mountains and green valley behind a temple terrace with guardian statues',
+    youtubeId: '-NLo8scJHd0',
+    image: '/images/stills/motorbike-licence.jpg',
+    imageAlt: 'Liz wearing a motorbike helmet with the visor down',
   },
 ];
 
-// Capability mosaic for the Work With Me section: stand-in stills until
-// distinct video stills replace them.
+// Capability mosaic for the Work With Me section: frames the
+// showcase does not use, so nothing appears twice.
 // Labels are the four service categories; the fourth is a card.
 export const CAPABILITIES = [
-  { label: 'Product Storytelling & UGC', image: '/FB_Pic.jpg', alt: 'Liz smiling at a table', focus: '50% 35%' },
-  { label: 'Travel & Destination Content', image: '/My%20Story/Smoky_mountains.jpg', alt: 'A pagoda on a forested mountainside above the clouds', focus: '50% 40%' },
+  { label: 'Product Storytelling & UGC', image: '/images/stills/face-cream-jars.jpg', alt: 'Liz holding up two jars of face cream', focus: '50% 62%' },
+  { label: 'Travel & Destination Content', image: '/images/stills/phu-quoc-starfish.jpg', alt: 'A red starfish held up in front of the sea', focus: '50% 60%' },
   { label: 'Lifestyle & Experience Content', image: '/My%20Story/workingfromhoe.jpg', alt: 'Two laptops on a beach table under colourful flags', focus: '50% 30%' },
 ];
 

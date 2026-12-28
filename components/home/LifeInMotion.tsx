@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { youtubeThumbnail } from '@/lib/youtube';
 import { SHOWCASE, TOPICS, type ProtoTopic, type ProtoVideo } from '@/lib/homePrototype';
 import VideoLightbox from './VideoLightbox';
 
@@ -12,8 +11,7 @@ const TAUPE = '#796B63';
 
 // Section 2, directly below the hero. One vertical showcase that is both the
 // travel journal and the creative portfolio: travel topics for travellers, a
-// capability line for clients. A video with a YouTube ID plays over the page;
-// the rest link to the video library until they are uploaded.
+// capability line for clients. Each video plays over the page.
 export default function LifeInMotion() {
   const [topic, setTopic] = useState<ProtoTopic | 'All'>('All');
   const [playing, setPlaying] = useState<ProtoVideo | null>(null);
@@ -63,12 +61,11 @@ export default function LifeInMotion() {
             <Tile key={v.title} video={v} onPlay={setPlaying}>
               <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem]" style={{ background: '#E5D9CB' }}>
                 <Image
-                  src={v.youtubeId ? youtubeThumbnail(v.youtubeId) : v.image!}
-                  alt={v.youtubeId ? '' : v.imageAlt!}
+                  src={v.image}
+                  alt={v.imageAlt}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  style={v.focus ? { objectPosition: v.focus } : undefined}
                   priority={i < 2}
                 />
                 <span
@@ -110,7 +107,7 @@ export default function LifeInMotion() {
           </p>
         </div>
       </div>
-      {playing?.youtubeId && (
+      {playing && (
         <VideoLightbox youtubeId={playing.youtubeId} title={playing.title} onClose={() => setPlaying(null)} />
       )}
     </section>
@@ -118,16 +115,8 @@ export default function LifeInMotion() {
 }
 
 function Tile({ video, onPlay, children }: { video: ProtoVideo; onPlay: (v: ProtoVideo) => void; children: React.ReactNode }) {
-  const className = 'group block min-w-0 text-left';
-  if (!video.youtubeId) {
-    return (
-      <Link href="/videos" className={className}>
-        {children}
-      </Link>
-    );
-  }
   return (
-    <button type="button" onClick={() => onPlay(video)} className={`${className} cursor-pointer`}>
+    <button type="button" onClick={() => onPlay(video)} className="group block min-w-0 cursor-pointer text-left">
       <span className="sr-only">Play video: </span>
       {children}
     </button>
