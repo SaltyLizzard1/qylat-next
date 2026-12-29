@@ -36,7 +36,7 @@ export default function HeroReel() {
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-[200px] md:max-w-[clamp(220px,calc((100svh-10rem)*0.5625),320px)]">
+    <div className="relative mx-auto w-full max-w-[200px] md:max-w-[clamp(200px,calc((100svh-14rem)*0.5625),260px)]">
       <div className="absolute left-[18px] top-7 h-full w-full" style={{ background: 'rgba(217,206,223,0.65)', borderRadius: ARCH_9_16 }} aria-hidden />
       <div className="relative aspect-[9/16] w-full overflow-hidden" style={{ background: '#E5D9CB', borderRadius: ARCH_9_16, boxShadow: FRAME_SHADOW }}>
         {!reel && still}

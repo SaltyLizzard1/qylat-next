@@ -74,8 +74,8 @@ function Hero() {
             </Link>
           </div>
           <p
-            className="mt-9 flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm leading-relaxed short:mt-6"
-            style={{ color: '#5E524C', borderColor: 'rgba(121,107,99,0.25)' }}
+            className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm leading-relaxed"
+            style={{ color: '#5E524C' }}
           >
             <span>
               <strong className="font-semibold" style={{ color: ESPRESSO }}>
