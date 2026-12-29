@@ -9,7 +9,7 @@ import {
   CREATIVE_EMAIL,
   CREATIVE_INQUIRY_HREF,
 } from '@/lib/homePrototype';
-import { EXPERIENCE_STATEMENT, PROCESS } from '@/lib/creativeOffer';
+import { PROCESS } from '@/lib/creativeOffer';
 
 // Homepage redesign prototype: four sections between the header and footer.
 // Palette: linen, oat, mushroom, taupe, espresso, with a soft peach to
@@ -51,18 +51,15 @@ function Hero() {
       />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-center md:gap-14">
         <div className="min-w-0 md:flex-[1.6]">
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em]" style={{ color: TAUPE }}>
-            Chiang Mai, Thailand
-          </p>
           <h1
-            className="mt-4 font-fraunces text-[2.5rem] font-normal leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.6rem] short:text-[3.9rem]"
+            className="font-fraunces text-[2.5rem] font-normal leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.6rem] short:text-[3.9rem]"
             style={{ color: ESPRESSO }}
           >
-            Short videos that show how your product fits <em className="italic">real life.</em>
+            Life beyond the <em className="italic">familiar.</em>
           </h1>
           <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed md:text-lg" style={{ color: '#5E524C' }}>
-            I&apos;m Liz. I film UGC, destination and how-to videos for brands, products and places, from Chiang Mai and
-            across Southeast Asia.
+            I&apos;m Liz. I make short videos about life in Southeast Asia, from what&apos;s on the shelf to what&apos;s
+            worth the trip. I&apos;m based in Chiang Mai and available for brand projects.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="#work" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
@@ -80,7 +77,6 @@ function Hero() {
             className="mt-9 flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm leading-relaxed short:mt-6"
             style={{ color: '#5E524C', borderColor: 'rgba(121,107,99,0.25)' }}
           >
-            <span>{EXPERIENCE_STATEMENT}</span>
             <span>
               <strong className="font-semibold" style={{ color: ESPRESSO }}>
                 9:16
