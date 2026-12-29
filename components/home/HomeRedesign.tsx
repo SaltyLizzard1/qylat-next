@@ -49,7 +49,7 @@ function Hero() {
         style={{ background: `linear-gradient(to bottom, rgba(246,241,235,0) 0%, ${LINEN} 100%)` }}
         aria-hidden
       />
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-center md:gap-14">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:gap-14">
         <div className="min-w-0 md:flex-[1.6]">
           <h1
             className="font-fraunces text-[2.5rem] font-normal leading-[1.03] tracking-[-0.02em] sm:text-5xl lg:text-[4.6rem] short:text-[3.9rem]"
@@ -99,8 +99,8 @@ function Hero() {
 function AboutLiz() {
   return (
     <section className="overflow-hidden px-5 py-12 sm:px-8 md:py-16 lg:px-12" style={{ background: 'linear-gradient(180deg, #F3E6DD 0%, #EFE7EE 100%)' }}>
-      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-12 md:gap-10">
-        <div className="relative mx-auto w-full max-w-[340px] pb-12 pr-12 md:col-span-5 md:max-w-[380px] md:pb-14 md:pr-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12 md:gap-10">
+        <div className="relative mx-auto w-full max-w-[280px] pb-10 pr-10 md:col-span-5 md:max-w-[380px] md:pb-14 md:pr-14">
           <div className="relative aspect-[3/4] overflow-hidden" style={{ background: OAT, borderRadius: ARCH_3_4 }}>
             <Image src={ABOUT_IMAGE.src} alt={ABOUT_IMAGE.alt} fill sizes="(max-width: 768px) 280px, 30vw" className="object-cover" />
           </div>
@@ -144,7 +144,7 @@ function AboutLiz() {
    and usage terms live on the Work With Me page. */
 function CreativeWork() {
   return (
-    <section id="work-with-me" className="scroll-mt-20 px-5 py-12 sm:px-8 md:py-16 lg:px-12" style={{ background: `linear-gradient(180deg, ${LINEN} 0%, #F3E6DD 100%)` }}>
+    <section id="work-with-me" className="scroll-mt-20 px-5 py-10 sm:px-8 md:py-12 lg:px-12" style={{ background: `linear-gradient(180deg, ${LINEN} 0%, #F3E6DD 100%)` }}>
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -158,11 +158,11 @@ function CreativeWork() {
           </p>
         </div>
 
-        {/* Mobile: a swipeable strip. Desktop: a staggered row. */}
+        {/* Mobile: a swipeable strip. Desktop: one even row of landscape cards. */}
         <div className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-          {CAPABILITIES.map((c, i) => (
-            <Link key={c.label} href="/creative" className={`group block w-[68%] flex-none snap-start md:w-auto ${i % 2 === 1 ? 'md:mt-8' : ''}`}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]" style={{ background: OAT }}>
+          {CAPABILITIES.map((c) => (
+            <Link key={c.label} href="/creative" className="group block w-[68%] flex-none snap-start md:w-auto">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] md:aspect-[4/3]" style={{ background: OAT }}>
                 <Image
                   src={c.image}
                   alt={c.alt}
@@ -172,30 +172,30 @@ function CreativeWork() {
                   style={{ objectPosition: c.focus }}
                 />
               </div>
-              <p className="mt-4 font-fraunces text-xl" style={{ color: ESPRESSO }}>
+              <p className="mt-3 font-fraunces text-xl" style={{ color: ESPRESSO }}>
                 {c.label}
               </p>
             </Link>
           ))}
           <Link
             href="/creative"
-            className="group flex w-[68%] flex-none snap-start flex-col justify-between rounded-[1.5rem] p-7 md:mt-8 md:aspect-[4/5] md:w-auto"
+            className="group flex w-[68%] flex-none snap-start flex-col justify-between rounded-[1.5rem] p-7 md:aspect-[4/3] md:w-auto"
             style={{ background: 'linear-gradient(160deg, #E6C3B1 0%, #EFE2DA 45%, #D9CEDF 100%)' }}
           >
             <p className="font-fraunces text-[1.7rem] font-light leading-tight" style={{ color: ESPRESSO }}>
               Video Editing &amp; <em className="italic">Compilation</em>
             </p>
-            <span className="mt-10 text-sm font-medium underline underline-offset-4" style={{ color: ESPRESSO }}>
+            <span className="mt-6 text-sm font-medium underline underline-offset-4" style={{ color: ESPRESSO }}>
               See all the work
             </span>
           </Link>
         </div>
 
-        <div className="mt-10 md:mt-12">
+        <div className="mt-8 md:mt-10">
           <p className="text-center text-[0.68rem] uppercase tracking-[0.24em]" style={{ color: TAUPE }}>
             How a project runs
           </p>
-          <ol className="relative mx-auto mt-6 grid max-w-3xl grid-cols-5">
+          <ol className="relative mx-auto mt-4 grid max-w-3xl grid-cols-5">
             <span className="absolute left-[10%] right-[10%] top-[0.95rem] h-px" style={{ background: 'linear-gradient(90deg, #E6C3B1, #B7A79A, #D9CEDF)' }} aria-hidden />
             {PROCESS.map((step, i) => (
               <li key={step} className="relative flex flex-col items-center text-center">
@@ -213,7 +213,7 @@ function CreativeWork() {
           </ol>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 rounded-[2rem] px-7 py-8 sm:flex-row sm:items-center sm:justify-between md:mt-12 md:px-12 md:py-9" style={{ background: 'rgba(246,241,235,0.75)' }}>
+        <div className="mt-8 flex flex-col gap-5 rounded-[2rem] px-7 py-7 sm:flex-row sm:items-center sm:justify-between md:mt-10 md:px-12 md:py-8" style={{ background: 'rgba(246,241,235,0.75)' }}>
           <div>
             <p className="font-fraunces text-2xl md:text-3xl" style={{ color: ESPRESSO }}>
               Have a project in mind?
