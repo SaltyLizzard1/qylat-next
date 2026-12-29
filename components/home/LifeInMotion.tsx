@@ -13,24 +13,26 @@ const LINEN = '#F6F1EB';
 
 // Section 2, directly below the hero: Selected work. One set of vertical
 // videos that serves travellers and brands alike, filtered by the kind of
-// work a brand is looking for. Only categories that have videos get a filter,
-// so the row grows as work is added. A video plays in its own tile; its
+// work a brand is looking for. The filter row appears only once at least two
+// categories have MIN_PER_FILTER videos each, so it never offers a filter that
+// returns a single clip; until then all videos show. A video plays in its own tile; its
 // title is a real link to the watch page, so every video has an address to
 // send a brand.
+const MIN_PER_FILTER = 2;
+
 const ITEMS = SHOWCASE.flatMap((tile) => {
   const record = VIDEO_RECORDS.find((r) => r.slug === tile.slug);
   return record
-    ? [{ ...tile, title: record.title, youtubeId: record.youtubeId, capability: record.capabilities[0]?.title ?? '' }]
+    ? [{ ...tile, title: record.title, youtubeId: record.youtubeId }]
     : [];
 });
 
 export default function LifeInMotion() {
   const [category, setCategory] = useState<ProtoCategory | 'all'>('all');
   const shown = category === 'all' ? ITEMS : ITEMS.filter((v) => v.category === category);
-  const filters = [
-    { id: 'all' as const, label: 'All', short: 'All', count: ITEMS.length },
-    ...CATEGORIES.map((c) => ({ ...c, count: ITEMS.filter((v) => v.category === c.id).length })).filter((c) => c.count > 0),
-  ];
+  const used = CATEGORIES.map((c) => ({ ...c, count: ITEMS.filter((v) => v.category === c.id).length })).filter((c) => c.count > 0);
+  const showFilters = used.length >= 2 && used.every((c) => c.count >= MIN_PER_FILTER);
+  const filters = [{ id: 'all' as const, label: 'All', short: 'All', count: ITEMS.length }, ...used];
 
   return (
     <section id="work" className="scroll-mt-24 px-5 pb-10 pt-4 sm:px-8 md:pb-12 md:pt-6 lg:px-12" style={{ background: LINEN }}>
@@ -39,6 +41,7 @@ export default function LifeInMotion() {
           <h2 className="font-fraunces text-[2rem] font-normal leading-tight tracking-[-0.02em] md:text-[2.6rem]" style={{ color: ESPRESSO }}>
             Selected <em className="italic">work</em>
           </h2>
+          {showFilters && (
           <div
             role="group"
             aria-label="Filter the work"
@@ -63,6 +66,7 @@ export default function LifeInMotion() {
               );
             })}
           </div>
+          )}
         </div>
 
         <div className="mt-8 grid grid-cols-2 items-start gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-6 lg:gap-x-[18px]">
@@ -100,9 +104,6 @@ export default function LifeInMotion() {
                   {v.title}
                 </Link>
               </h3>
-              <p className="mt-1 hidden text-[0.8rem] leading-snug sm:block" style={{ color: TAUPE }}>
-                {v.capability}
-              </p>
             </div>
           ))}
         </div>
