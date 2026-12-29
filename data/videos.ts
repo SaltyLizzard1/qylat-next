@@ -68,7 +68,7 @@ export const VIDEO_RECORDS = [
   record({
     slug: 'phu-quoc-watch-before-you-book',
     title: 'Thinking about booking Phu Quoc? Watch this first',
-    youtubeId: 'LV2hVlTqBbw',
+    youtubeId: 'PJ6TYAtehkw',
     summary: 'A quick, honest verdict for anyone deciding whether to book Phu Quoc now, so you know what to expect before you go.',
     topic: 'phu-quoc',
     capability: 'destination-lifestyle',
