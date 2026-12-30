@@ -58,8 +58,8 @@ function Hero() {
             Life beyond the <em className="italic">familiar.</em>
           </h1>
           <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed md:text-lg" style={{ color: '#5E524C' }}>
-            I&apos;m Liz. I make short videos about life in Southeast Asia, from what&apos;s on the shelf to what&apos;s
-            worth the trip. I&apos;m based in Chiang Mai and available for brand projects.
+            Hi I&apos;m Liz. I make short-form videos for brands that want the right details to land. I notice the texture,
+            the wording, the customer question, and turn that into clear, watchable content that feels real.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="#work" className="rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-opacity hover:opacity-90" style={primaryBtn}>
