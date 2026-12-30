@@ -73,17 +73,6 @@ function Hero() {
               Start a project
             </Link>
           </div>
-          <p
-            className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm leading-relaxed"
-            style={{ color: '#5E524C' }}
-          >
-            <span>
-              <strong className="font-semibold" style={{ color: ESPRESSO }}>
-                9:16
-              </strong>{' '}
-              made for Reels, TikTok and Shorts
-            </span>
-          </p>
         </div>
 
         <div className="md:flex-1">
